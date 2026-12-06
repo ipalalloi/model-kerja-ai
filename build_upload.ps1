@@ -1,5 +1,5 @@
-# ==============================================================================
-# build_upload.ps1 — PiGO Framework v13.4
+﻿# ==============================================================================
+# build_upload.ps1 — PiGO Framework v14.2
 # Pengemasan Paket Rilis Live Production (Clean Release Packager)
 # ==============================================================================
 
@@ -12,8 +12,8 @@ $date     = Get-Date -Format "yyyyMMdd_HHmm"
 $output   = "dist_upload_$date.zip"
 $rootPath = $PSScriptRoot
 
-# Pattern pengecualian berkas pengembangan dan rahasia
-$baseExclude = "(?i)working\.md|task\.md|implementation_plan\.md|walkthrough\.md|_ai_context|\.ai_draft|Thumbs\.db|\.DS_Store|\.vscode|\.idea|dist_upload.*\.zip|\.rar$|\.old$|\.bak$|\.tmp$|\.env$|\.env\..*|\\logs\\|\\scratch\\"
+# Kecualikan seluruh berkas dev, memori AI (.agents, claude/STATUS.md, AGENTS.md, CLAUDE.md), skrip deploy, & rahasia
+$baseExclude = "(?i)working\.md|task\.md|STATUS\.md|AGENTS\.md|CLAUDE\.md|COLLABORATION_GUIDE\.md|implementation_plan\.md|walkthrough\.md|_ai_context|\\claude\\|\\\.agents\\|\\\.github\\|\\deploy\\|\.ai_draft|\.cursorrules|nginx\.conf\.example|build_upload\.ps1|Thumbs\.db|\.DS_Store|\.vscode|\.idea|dist_upload.*\.zip|\.rar$|\.old$|\.bak$|\.tmp$|\.lock$|\.env$|\.env\..*|\\logs\\|\\scratch\\|\\\.git\\"
 
 $excludePatterns = $baseExclude
 if (-not $IncludeMigrations) {
@@ -24,15 +24,11 @@ if (-not $IncludeVendor) {
 }
 
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "  PIGO CLEAN PRODUCTION RELEASE PACKAGER" -ForegroundColor Cyan
+Write-Host "  PIGO v14.2 CLEAN PRODUCTION RELEASE PACKAGER" -ForegroundColor Cyan
 Write-Host "  Target Arsip: $output" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "Migrations disertakan : $IncludeMigrations" -ForegroundColor Yellow
-Write-Host "Vendor disertakan     : $IncludeVendor" -ForegroundColor Yellow
-Write-Host ""
 
 Push-Location $rootPath
-
 try {
     $filesToZip = Get-ChildItem -Path "." -Recurse -File |
         Where-Object { $_.FullName -notmatch $excludePatterns }
@@ -42,11 +38,8 @@ try {
         exit 1
     }
 
-    Write-Host "Memproses $($filesToZip.Count) berkas dengan struktur direktori relatif..." -ForegroundColor Gray
-
     if (Test-Path $output) { Remove-Item $output -Force }
 
-    # Kompresi dengan System.IO.Compression untuk menjaga struktur direktori relatif
     Add-Type -AssemblyName System.IO.Compression
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $zip = [System.IO.Compression.ZipFile]::Open((Join-Path $rootPath $output), 'Create')
@@ -61,40 +54,18 @@ try {
         $zip.Dispose()
     }
 
-    if (-not (Test-Path $output)) {
-        Write-Host "GAGAL: Berkas rilis tidak berhasil dibuat." -ForegroundColor Red
-        exit 1
-    }
-
     $item   = Get-Item $output
     $hash   = (Get-FileHash $output -Algorithm SHA256).Hash
     $sizeKB = [math]::Round($item.Length / 1KB, 2)
 
-    Write-Host ""
-    Write-Host "PAKET RILIS PRODUCTION BERHASIL DIKEMAS!" -ForegroundColor Green
-    Write-Host "Berkas   : $($item.Name)" -ForegroundColor Green
-    Write-Host "Ukuran   : $sizeKB KB ($($item.Length) bytes)" -ForegroundColor Green
-    Write-Host "SHA256   : $hash" -ForegroundColor Yellow
-    Write-Host ""
+    Write-Host "PAKET RILIS PRODUCTION SELESAI: $($item.Name) ($sizeKB KB)" -ForegroundColor Green
+    Write-Host "SHA256: $hash" -ForegroundColor Yellow
 
-    # Otomatis catat ke RELEASE_MANIFEST.md jika ada
     $manifestPath = "RELEASE_MANIFEST.md"
     if (Test-Path $manifestPath) {
-        $entry = @"
-
----
-## Rilis $date
-- **Berkas**: $($item.Name)
-- **Ukuran**: $sizeKB KB
-- **SHA256**: $hash
-- **Migrations Disertakan**: $IncludeMigrations
-- **Vendor Disertakan**: $IncludeVendor
-- **Status Audit**: Clean Packaged (Verified Zero-Leakage)
-"@
+        $entry = "`n---`n## Rilis $date`n- **Berkas**: $($item.Name)`n- **Ukuran**: $sizeKB KB`n- **SHA256**: $hash`n- **Migrations**: $IncludeMigrations | **Vendor**: $IncludeVendor`n"
         Add-Content -Path $manifestPath -Value $entry
-        Write-Host "Log rilis dan hash SHA256 otomatis dicatat ke $manifestPath" -ForegroundColor Green
     }
-
 } finally {
     Pop-Location
 }

@@ -16,6 +16,8 @@ Bila pengguna menulis "Proyek baru: <nama>, jenis <coding/riset/disertasi/lainny
 - `README.md`: tujuan proyek dan cara menjalankan.
 - `CLAUDE.md`: "Ikuti skill pico." Claude memuat aturan lengkap dari skill akun.
 - `AGENTS.md`: salinan aturan tamu dari `dist/antigravity/AGENTS.md` (atau `dist/chatgpt/AGENTS.md` untuk Codex). Ini hanya diperlukan bila proyek dikerjakan juga di Antigravity atau Codex dan aturan global belum dipasang. Rujukan satu baris tidak cukup, karena agen itu tidak bisa membaca repo PICO yang privat.
+- `claude/STATUS.md`: berkas status proyek (inti bagian 8). Isinya kondisi sekarang, keputusan, riwayat singkat, dan langkah berikutnya, tanpa kredensial.
+- `.github/workflows/ci.yml` (proyek coding): menjalankan uji dan lint (`coding.md`).
 - `.gitignore`: minimal `.env`, `*.key`, `vendor/`, `node_modules/`, `uploads/`, `dist/`.
 - **Folder sesuai jenis proyek:**
   - coding: `src/` (atau struktur bawaan framework) dan `tests/`;

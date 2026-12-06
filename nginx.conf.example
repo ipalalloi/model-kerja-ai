@@ -1,6 +1,6 @@
 # ==============================================================================
-# PiGO Framework v14.1 — Nginx Security Snippet (nginx.conf.example)
-# Pasang aturan ini di dalam blok server { ... } (HTTP & HTTPS / belakang Varnish)
+# PiGO Framework v14.2 — Nginx Security Snippet (nginx.conf.example)
+# Pasang aturan ini di dalam setiap blok server { ... } (HTTP, HTTPS, & Varnish)
 # karena Nginx TIDAK membaca berkas .htaccess Apache!
 # ==============================================================================
 
@@ -10,32 +10,31 @@ add_header X-Frame-Options "SAMEORIGIN" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
 
-# 2. Blokir Berkas Tersembunyi & Konfigurasi (.env, .git, .agents, .cursorrules)
+# 2. Blokir Berkas Tersembunyi (.env, .git, .agents, .cursorrules)
 location ~ /\.(?!well-known) {
     deny all;
     return 404;
 }
 
-# 3. Blokir Direktori Internal Aplikasi
-location ~* ^/(config|src|migrations|vendor|docs|logs|scratch|_ai_context)/ {
+# 3. Blokir Direktori Internal Aplikasi & Sinkronisasi AI (termasuk claude/STATUS.md)
+location ~* ^/(config|src|migrations|vendor|docs|logs|scratch|_ai_context|claude|deploy)/ {
     deny all;
     return 404;
 }
 
-# 4. Blokir Dump Database, Arsip, Manifest & Markdown Internal
-location ~* \.(sql|bak|old|log|rar|zip|md|ps1|sh|lock)$ {
+# 4. Blokir Dump Database, Arsip, Skrip Deploy & Dokumen Internal
+location ~* \.(sql|bak|old|log|rar|zip|md|ps1|sh|lock|example)$ {
     deny all;
     return 404;
 }
 
-# 5. Kepatuhan UU PDP: Blokir Akses Langsung Dokumen Pribadi & Eksekusi Script di Uploads
-# Penyajian dokumen pengguna WAJIB melalui endpoint terautentikasi (mis. berkas.php / cetak_pdf.php)
+# 5. Kepatuhan UU PDP: Blokir Eksekusi Script & Akses Langsung Dokumen Pribadi
 location ~* ^/(uploads|pdf)/.*\.(php|phar|phtml|pl|py|sh|cgi)$ {
     deny all;
     return 404;
 }
 
-# Aktifkan blok di bawah ini untuk memaksa seluruh dokumen privat melewati gated controller:
+# Aktifkan blok di bawah untuk memaksa seluruh dokumen privat melewati gated endpoint (mis. berkas.php):
 # location ~* ^/(uploads/(warga|permohonan|dokumen_privat)|pdf)/ {
 #     deny all;
 #     return 404;

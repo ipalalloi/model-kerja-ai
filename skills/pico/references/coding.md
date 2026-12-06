@@ -30,3 +30,15 @@ Diadaptasi dari superpowers verification-before-completion (MIT, github.com/obra
 | Kebutuhan terpenuhi | Daftar periksa butir per butir | Tes lulus |
 
 Bila uji tidak bisa dijalankan (misalnya MySQL tidak tersedia), tulis apa yang diuji dan apa yang tidak, lalu catat verifikasinya sebagai "sebagian".
+
+## CI minimum di repo proyek
+Uji yang hanya bisa jalan di server (misalnya butuh MySQL) membuat verifikasi berhenti di "sebagian". Karena itu setiap repo proyek coding punya satu alur GitHub Actions (`.github/workflows/ci.yml`) yang menjalankan uji dan lint yang sudah ada di repo, termasuk layanan basis data bila diperlukan. Alur itu ditambahkan lewat PR biasa pada tugas coding pertama di repo yang belum punya CI. Bila CI tidak bisa dipasang, catat alasannya di `claude/STATUS.md`.
+
+## Paket deploy
+Deploy ke server live selalu ditanyakan (inti bagian 5), tetapi disiapkan sampai pemilik cukup menyetujui sekali. Satu paket berisi:
+1. **Cek pra-deploy:** cabang yang dirilis sudah di-merge, CI hijau, migrasi basis data diuji, cadangan basis data dan berkas dibuat.
+2. **Langkah deploy:** satu skrip atau satu daftar perintah yang bisa ditempel ke terminal server, tanpa kredensial tertulis.
+3. **Cara kembali:** perintah untuk memulihkan rilis dan basis data sebelumnya.
+4. **Cek pasca-deploy:** halaman utama dan alur kunci dibuka; `.env`, `config/`, `docs/`, cadangan, dan berkas internal lain menjawab 403 atau 404 dari luar; tidak ada akun dengan sandi bawaan; log galat server diperiksa.
+
+Hasil cek pasca-deploy masuk ke field `bukti` di monitoring. Bila agen bisa menjalankan deploy sendiri (misalnya lewat sesi Remote Control yang disetujui pemilik), paket yang sama tetap dipakai.

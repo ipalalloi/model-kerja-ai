@@ -22,4 +22,7 @@ Keputusan: **adopsi** (dipasang), **adaptasi** (gagasan atau teks diambil ke PIC
 | paper-orchestra | github.com/google-research/paper-orchestra (Apache-2.0) | 2026-11-20 | tolak | Menulis makalah otomatis dan mengirim bahan mentah ke model lain lewat API key |
 | dream-loop, MengTo/Skills, hairline, skill Emil Kowalski, REA, fil.design | berbagai | 2026-11-20 | tolak | Untuk demo visual, 3D, dan animasi; jenis tugas ini tidak ada di log |
 | AutoGPT, prompts.chat, cc-switch, system-prompts-and-models-of-ai-tools | berbagai | 2026-11-20 | tolak | Platform otonom, kumpulan prompt umum, pengelola kredensial, dan instruksi sistem yang bocor |
+| Skills over MCP (beta, 24 Nov 2026) | fitur Claude dan Claude Code | 2026-12-03 | tunda | Belum ada server MCP pihak ketiga yang dibutuhkan. Bila dipakai, setiap server diaudit seperti skill (`audit-skill.md` langkah 5) |
+| Claude Ship, Claude Approvals, PR Steward (beta, 23 Nov 2026) | fitur Claude Code untuk Team dan Enterprise | 2026-12-03 | tunda | Akun yang dipakai sekarang Pro. Dikaji ulang bila pindah ke Team; Claude Approvals (berkas kebijakan di repo) bisa menggantikan izin merge per repo |
+| OWASP MCP Security Cheat Sheet | cheatsheetseries.owasp.org (CC BY-SA 4.0) | 2026-12-03 | adaptasi | Audit definisi alat, cakupan token sempit, audit ulang bila definisi berubah (`audit-skill.md`) |
 | design-taste-frontend | belum diketahui | 2026-11-20 | tunda | Butuh tautan repo |
