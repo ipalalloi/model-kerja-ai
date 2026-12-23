@@ -4,7 +4,7 @@ Diperbarui: YYYY-MM-DD
 
 ## Kondisi
 - Wadah: repo `ipalalloi/<nama-repo>`
-- Tata kelola: PiGO v14.2 · PICO v4.3
+- Tata kelola: PiGO v15.0 · PICO v4.3
 - Ringkasan status modul, pengujian lokal/CI, dan kesiapan rilis (tanpa kredensial).
 
 ## Keputusan Bawaan
