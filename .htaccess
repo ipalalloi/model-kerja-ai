@@ -1,5 +1,5 @@
 # ==============================================================================
-# PiGO Framework — Root .htaccess (v14.2 Security Hardened)
+# PiGO Framework — Root .htaccess (v15.0 Security Hardened)
 # ==============================================================================
 
 DirectoryIndex index.php
@@ -15,7 +15,7 @@ Options -Indexes
 </IfModule>
 
 # 2. PEMBLOKIRAN BERKAS SENSITIF & KONFIGURASI
-<FilesMatch "^\.(env|cursorrules|gitignore|git.*)$">
+<FilesMatch "^\.(env|env\..*|cursorrules|gitignore|dockerignore|git.*)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
@@ -25,17 +25,7 @@ Options -Indexes
     </IfModule>
 </FilesMatch>
 
-<Files "install.php">
-    <IfModule mod_authz_core.c>
-        Require all denied
-    </IfModule>
-    <IfModule !mod_authz_core.c>
-        Order deny,allow
-        Deny from all
-    </IfModule>
-</Files>
-
-<FilesMatch "\.(sql|bak|old|log|rar|zip|md|ps1|sh|lock|example)$">
+<FilesMatch "^(install\.php|docker-compose\.ya?ml|Dockerfile|composer\.(json|lock)|package(-lock)?\.json)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
@@ -45,8 +35,18 @@ Options -Indexes
     </IfModule>
 </FilesMatch>
 
-# 3. PROTEKSI DIREKTORI INTERNAL SISTEM & AI STATUS
+<FilesMatch "\.(sql|bak|old|log|rar|zip|tar|gz|md|ps1|sh|lock|example|yaml|yml)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 3. PROTEKSI DIREKTORI INTERNAL SISTEM, STORAGE, BACKUPS, AI WORKER & STATUS
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^(config|src|migrations|vendor|docs|logs|scratch|_ai_context|claude|\.agents)/.*$ - [F,L]
+    RewriteRule ^(config|src|migrations|vendor|storage|backups|ai-worker|rule-packs|docker|docs|logs|scratch|_ai_context|claude|deploy|\.agents)/.*$ - [F,L]
 </IfModule>

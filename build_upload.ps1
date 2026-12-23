@@ -1,5 +1,5 @@
 ﻿# ==============================================================================
-# build_upload.ps1 — PiGO Framework v14.2
+# build_upload.ps1 — PiGO Framework v15.0
 # Pengemasan Paket Rilis Live Production (Clean Release Packager)
 # ==============================================================================
 
@@ -12,8 +12,8 @@ $date     = Get-Date -Format "yyyyMMdd_HHmm"
 $output   = "dist_upload_$date.zip"
 $rootPath = $PSScriptRoot
 
-# Kecualikan seluruh berkas dev, memori AI (.agents, claude/STATUS.md, AGENTS.md, CLAUDE.md), skrip deploy, & rahasia
-$baseExclude = "(?i)working\.md|task\.md|STATUS\.md|AGENTS\.md|CLAUDE\.md|COLLABORATION_GUIDE\.md|implementation_plan\.md|walkthrough\.md|_ai_context|\\claude\\|\\\.agents\\|\\\.github\\|\\deploy\\|\.ai_draft|\.cursorrules|nginx\.conf\.example|build_upload\.ps1|Thumbs\.db|\.DS_Store|\.vscode|\.idea|dist_upload.*\.zip|\.rar$|\.old$|\.bak$|\.tmp$|\.lock$|\.env$|\.env\..*|\\logs\\|\\scratch\\|\\\.git\\"
+# Kecualikan seluruh berkas dev, memori/desain AI (.agents, claude/STATUS.md, AGENTS.md, CLAUDE.md, DESIGN.md), backup, docker dev, & rahasia
+$baseExclude = "(?i)working\.md|task\.md|STATUS\.md|AGENTS\.md|CLAUDE\.md|DESIGN\.md|COLLABORATION_GUIDE\.md|implementation_plan\.md|walkthrough\.md|_ai_context|\\claude\\|\\\.agents\\|\\\.github\\|\\deploy\\|\\backups\\|\.ai_draft|\.cursorrules|\.dockerignore|docker-compose\.ya?ml|nginx\.conf\.example|build_upload\.ps1|Thumbs\.db|\.DS_Store|\.vscode|\.idea|dist_upload.*\.zip|.*\.tar\.gz$|\.rar$|\.old$|\.bak$|\.tmp$|\.lock$|\.env$|\.env\..*|\\logs\\|\\scratch\\|\\\.git\\"
 
 $excludePatterns = $baseExclude
 if (-not $IncludeMigrations) {
@@ -24,7 +24,7 @@ if (-not $IncludeVendor) {
 }
 
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "  PIGO v14.2 CLEAN PRODUCTION RELEASE PACKAGER" -ForegroundColor Cyan
+Write-Host "  PIGO v15.0 CLEAN PRODUCTION RELEASE PACKAGER" -ForegroundColor Cyan
 Write-Host "  Target Arsip: $output" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 

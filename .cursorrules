@@ -1,7 +1,7 @@
-﻿# PiGO Framework v14.2 — Cursor & Cross-IDE Bootstrap Rule (Eff: 6 Desember 2026)
+﻿# PiGO Framework v15.0 — Cursor & Cross-IDE Bootstrap Rule (Eff: 23 Desember 2026)
 
 Sebelum mengeksekusi tugas apa pun di repositori ini, Anda WAJIB:
-1. Membaca dan mematuhi konstitusi utama di `AGENTS.md` (PiGO Framework v14.2).
-2. Membaca status sinkronisasi proyek di `claude/STATUS.md` (bila ada) serta `.agents/working.md` & `.agents/task.md`.
-3. Menyertakan Header Pembuka (`PiGO Framework v14.2 — Berlaku: 6 Desember 2026`) dan Footer Verifikasi pada setiap respons sesuai Bab 1 `AGENTS.md`.
-4. Mematuhi Perubahan Terkecil yang Lengkap, Standar UX Uji Lapangan, Keamanan Apache + Nginx (`nginx.conf.example`), UU No. 27/2022 PDP, Paket Deploy Satu Pintu, dan Gerbang Verifikasi Bukti.
+1. Membaca dan mematuhi konstitusi utama di `AGENTS.md` (PiGO Framework v15.0).
+2. Membaca status sinkronisasi proyek di `claude/STATUS.md` (bila ada), `DESIGN.md` (bila menyentuh UI), serta `.agents/working.md` & `.agents/task.md`.
+3. Menyertakan Header Pembuka (`PiGO Framework v15.0 — Berlaku: 23 Desember 2026`) dan Footer Verifikasi pada setiap respons sesuai Bab 1 `AGENTS.md`.
+4. Mematuhi Perubahan Terkecil yang Lengkap, Standar `DESIGN.md` Anti-Slop, Keamanan Apache + Nginx + Docker, PII Redaction & UU No. 27/2022 PDP, Paket Deploy Satu Pintu, serta Gerbang Verifikasi Bukti.
