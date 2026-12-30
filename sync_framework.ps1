@@ -1,12 +1,13 @@
 ﻿# ==============================================================================
-# PiGO Framework Auto-Sync & Release Tool (v15.0+)
-# Menjamin template lokal, seluruh proyek aktif, Global Rules/Skills, repositori GitHub,
-# deskripsi About, dan hash SHA256 selalu sinkron 100%.
+# PiGO Framework Auto-Sync & Release Tool (v16.0+)
+# Menjamin template lokal, seluruh proyek aktif, Global Rules/Skills, docs/01-05,
+# scripts/init_sdlc_lanes.ps1, repositori GitHub, deskripsi About, dan hash SHA256
+# selalu sinkron 100% secara non-destruktif.
 # ==============================================================================
 
 param(
-    [string]$Version = "v15.0",
-    [string]$ReleaseTitle = "Gemini Helium Executor, AGY Android Ready, DESIGN.md Anti-Slop & AI/PDP Hardening"
+    [string]$Version = "v16.0",
+    [string]$ReleaseTitle = "Multi-Lane SDLC, Spec-Before-Code, Patch-Overlay Deploy & Budget Workflow"
 )
 
 $ErrorActionPreference = "Stop"
@@ -16,7 +17,7 @@ $baseDir = "D:\AI-Work-Teams\antigravity\model-kerja-ai"
 $templateDir = "D:\Data_web\spmi_pemetaan_app\_project_template"
 $globalRules = "C:\Users\IPalalloi\.gemini\config\rules"
 $globalSkills = "C:\Users\IPalalloi\.gemini\config\skills"
-$zipPath = "D:\AI-Work-Teams\antigravity\model_kerja_${Version}_helium_android_designmd.zip"
+$zipPath = "D:\AI-Work-Teams\antigravity\model_kerja_${Version}_multilane_sdlc.zip"
 
 # 1. Sinkronkan Skills & Template Internal
 Copy-Item "$templateDir\AGENTS.md" -Destination "$templateDir\.agents\AGENTS.md" -Force
@@ -31,7 +32,7 @@ Compress-Archive -Path "$templateDir\*" -DestinationPath $zipPath -Force
 $sha256 = (Get-FileHash $zipPath -Algorithm SHA256).Hash
 Write-Host ">>> SHA256 Hash: $sha256" -ForegroundColor Green
 
-# 3. Sinkronisasi ke Seluruh Proyek Lokal Aktif (tanpa menimpa claude/STATUS.md atau DESIGN.md kustom yang sudah ada!)
+# 3. Sinkronisasi ke Seluruh Proyek Lokal Aktif (NON-DESTRUKTIF: tidak menimpa claude/STATUS.md, DESIGN.md, atau docs/ yang sudah ada!)
 $projects = @(
     "D:\Data_web\spmi_pemetaan_app",
     "D:\Data_web\SIMPEL",
@@ -59,6 +60,22 @@ foreach ($p in $projects) {
         if ((Test-Path (Join-Path $p "index.php")) -or (Test-Path (Join-Path $p "nginx.conf.example"))) {
             Copy-Item "$templateDir\nginx.conf.example" -Destination (Join-Path $p "nginx.conf.example") -Force
         }
+        # Salin template docs/01-05 hanya jika berkas belum ada
+        $pDocs = Join-Path $p "docs"
+        if (-not (Test-Path $pDocs)) { New-Item -ItemType Directory -Path $pDocs -Force | Out-Null }
+        foreach ($docFile in Get-ChildItem "$templateDir\docs\*.md" -File) {
+            $targetDoc = Join-Path $pDocs $docFile.Name
+            if (-not (Test-Path $targetDoc)) {
+                Copy-Item $docFile.FullName -Destination $targetDoc
+            }
+        }
+        # Salin scripts/init_sdlc_lanes.ps1 hanya jika belum ada
+        $pScripts = Join-Path $p "scripts"
+        if (-not (Test-Path $pScripts)) { New-Item -ItemType Directory -Path $pScripts -Force | Out-Null }
+        $targetSpawner = Join-Path $pScripts "init_sdlc_lanes.ps1"
+        if (-not (Test-Path $targetSpawner)) {
+            Copy-Item "$templateDir\scripts\init_sdlc_lanes.ps1" -Destination $targetSpawner
+        }
         Write-Host "    [OK] Proyek tersinkronisasi: $p" -ForegroundColor Gray
     }
 }
@@ -72,8 +89,16 @@ try {
     Copy-Item "$templateDir\.htaccess" -Destination "$baseDir\.htaccess" -Force
     Copy-Item "$templateDir\nginx.conf.example" -Destination "$baseDir\nginx.conf.example" -Force
     Copy-Item "$templateDir\build_upload.ps1" -Destination "$baseDir\build_upload.ps1" -Force
+
     if (-not (Test-Path "$baseDir\claude")) { New-Item -ItemType Directory -Path "$baseDir\claude" -Force | Out-Null }
     Copy-Item "$templateDir\claude\STATUS.md" -Destination "$baseDir\claude\STATUS.md" -Force
+
+    if (-not (Test-Path "$baseDir\docs")) { New-Item -ItemType Directory -Path "$baseDir\docs" -Force | Out-Null }
+    Copy-Item "$templateDir\docs\*.md" -Destination "$baseDir\docs\" -Force
+
+    if (-not (Test-Path "$baseDir\scripts")) { New-Item -ItemType Directory -Path "$baseDir\scripts" -Force | Out-Null }
+    Copy-Item "$templateDir\scripts\init_sdlc_lanes.ps1" -Destination "$baseDir\scripts\init_sdlc_lanes.ps1" -Force
+
     Copy-Item "$globalRules\global-compliance-checker.md" -Destination "$baseDir\rules\pigo-global.md" -Force
     Copy-Item "$globalRules\pico.md" -Destination "$baseDir\rules\pico.md" -Force
     foreach ($sk in @("pico", "pigo-shortcuts")) {
@@ -82,14 +107,14 @@ try {
     }
 
     $readme = Get-Content "$baseDir\README.md" -Raw -Encoding UTF8
-    $readme = $readme -replace '\{\{V15_0_SHA256\}\}', $sha256
+    $readme = $readme -replace '\{\{V16_0_SHA256\}\}', $sha256
     [System.IO.File]::WriteAllText("$baseDir\README.md", $readme, (New-Object System.Text.UTF8Encoding($false)))
 
     git add -A
     git commit -m "feat($Version): release PiGO Framework $Version — $ReleaseTitle (SHA256: $sha256)"
     git push origin main
 
-    $desc = "PiGO Framework $Version Enterprise (Eff: 23 Dec 2026) — Gemini 4 Quartet (Carbon/Neon/Helium/Hydrogen), Antigravity Android Ready, DESIGN.md Anti-Slop, AI/PII & UU PDP Hardening, PICO v4.3 & PRF 11-Review"
+    $desc = "PiGO Framework $Version Enterprise (Eff: 30 Dec 2026) — Multi-Lane SDLC (6/3 lanes), Spec-Before-Code (docs/01-05), Patch-Overlay Deploy, Gemini 4 Quartet, AGY Android Ready, PICO v4.3 & PRF 11-Review"
     gh repo edit ipalalloi/model-kerja-ai --description "$desc"
 } finally {
     Pop-Location

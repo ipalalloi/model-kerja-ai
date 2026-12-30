@@ -1,9 +1,10 @@
-# PiGO Framework — Multi-Agent AI, Android/Mobile & Research Governance
+# PiGO Framework — Multi-Lane SDLC, Multi-Agent AI, Android & Research Governance
 
-**Palalloi Integrate Gravity Orchestra (v15.0 Enterprise — Berlaku Efektif: 23 Desember 2026)** | Kuartet Gemini 4 (`Carbon · Neon · Helium · Hydrogen`) · Antigravity v2.43+ & Antigravity Android Ready · `DESIGN.md` Anti-Slop UI · AI/PII Security & UU PDP · PICO v4.3 · PRF v1.0
+**Palalloi Integrate Gravity Orchestra (v16.0 Enterprise — Berlaku Efektif: 30 Desember 2026)** | Multi-Lane SDLC (`docs/01–05`) · *Spec-Before-Code* · *Patch-Overlay Deploy* · Kuartet Gemini 4 (`Carbon · Neon · Helium · Hydrogen`) · Antigravity v2.43.1+ & Android Ready · `DESIGN.md` Anti-Slop UI · AI/PII Security & UU PDP · PICO v4.3 · PRF v1.0
 
-[![Version](https://img.shields.io/badge/version-15.0%20Enterprise-blue)](https://github.com/ipalalloi/model-kerja-ai)
-[![Effective Date](https://img.shields.io/badge/effective-23%20Dec%202026-brightgreen)]()
+[![Version](https://img.shields.io/badge/version-16.0%20Enterprise-blue)](https://github.com/ipalalloi/model-kerja-ai)
+[![Effective Date](https://img.shields.io/badge/effective-30%20Dec%202026-brightgreen)]()
+[![Multi-Lane SDLC](https://img.shields.io/badge/SDLC-Multi--Lane%20(6%20%7C%203)-0ea5e9)](skills/pico/references/sdlc-multi-lane.md)
 [![Gemini 4 Quartet](https://img.shields.io/badge/gemini%204-Carbon%20%C2%B7%20Neon%20%C2%B7%20Helium%20%C2%B7%20Hydrogen-orange)]()
 [![Mobile & Android](https://img.shields.io/badge/mobile-AGY%20Android%20%7C%20Android%20CLI%20%26%20Compose-3DDC84)]()
 [![UI Standard](https://img.shields.io/badge/UI-DESIGN.md%20Anti--Slop-ff69b4)](DESIGN.md)
@@ -11,67 +12,89 @@
 
 ---
 
-## Apa itu PiGO Framework v15.0?
+## Apa itu PiGO Framework v16.0?
 
-PiGO Framework v15.0 adalah konstitusi model kerja AI generasi akhir-2026 yang ringkas (< 90 baris inti), sangat hemat token, dan teruji produksi untuk pengembangan aplikasi Web/PWA, **Aplikasi Android Native**, sistem berbantuan AI (*LLM/RAG*), serta riset ilmiah di **Google Antigravity (Desktop v2.43+, CLI, Web, & Antigravity Android)**—bersinergi penuh dengan **PICO v4.3** (Claude) dan **Palalloi Research Flow (`PRF v1.0`)**.
+PiGO Framework v16.0 adalah konstitusi model kerja AI yang ringkas, hemat token, dan teruji produksi untuk pengembangan aplikasi Web/PWA, **Aplikasi Android Native**, sistem berbantuan AI (*LLM/RAG*), serta riset ilmiah di **Google Antigravity (Desktop v2.43.1+, CLI v1.5.30+, IDE Ext v1.6.2, Web, & Antigravity Android)**—bersinergi penuh dengan **PICO v4.3** (Claude) dan **Palalloi Research Flow (`PRF v1.0`)**.
 
-### Pembaruan Utama v15.0 (23 Desember 2026):
-1. **Kuartet Gemini 4 & Penghematan Token Ekstrem dengan `Gemini Helium` (Rilis 18 Des 2026)**:
-   - Mengadopsi **Orchestrator Mode** resmi Antigravity v2.43: memadukan **Planner** (`Gemini 4 Carbon` / `Neon High`) untuk merancang cetak biru *read-only* dengan **Default Executor `Gemini 4 Helium`** (menggunakan **>40% lebih sedikit output token** dengan kecepatan tinggi, fallback ke `Hydrogen`) untuk pencarian berkas, edit kode, build, dan pengujian.
-2. **Dukungan Penuh Ekosistem Antigravity Android (Dua Dimensi Mobile)**:
-   - **A. Kendali Jarak Jauh dari Ponsel/Foldable (*Antigravity Mobile — Remote Control & Remote Agents*)**: Respons agen diformat *Mobile-Triage Friendly* (ringkasan eksekutif di atas + maksimal **3 butir Keputusan** beropsi default jelas) agar mudah di-approve satu tangan lewat filter *Needs you* di ponsel Android maupun tampilan *two-pane* (`600dp+`) di layar lipat/tablet.
-   - **B. Pengembangan Aplikasi Android Native (`pigo android`)**: Mengintegrasikan skill resmi `android-cli`, `android-device-hub` (emulator AVD & mirroring perangkat fisik + inspeksi `android layout` / `android screen`), dan `compose-preview` (render `@Preview` Jetpack Compose + audit aksesibilitas *component tree*).
-3. **Standar `DESIGN.md` & 10 Aturan Deterministik Pembasmi *AI UI Slop* (`pigo ui`)**:
-   - Mengadaptasi spesifikasi **`google-labs-code/design.md`** dan aturan deterministik **`pbakaus/impeccable`** ke dalam template [`DESIGN.md`](DESIGN.md) serta rujukan [`skills/pico/references/desain-ui-antislop.md`](skills/pico/references/desain-ui-antislop.md)—tanpa memasang CLI/MCP pihak ketiga yang membebani konteks.
-4. **Keamanan Aplikasi Modern, Fitur AI (*LLM Guardrails*), UU PDP & Workspace Trust**:
-   - Diangkat dari arsitektur produksi terbaru (`SiPAL`, `SIP Survey v2.0`, `SIMPEL-C`, `DOSEN`, `Antasena Tutor`): mewajibkan **PII Redaction** sebelum memanggil API LLM Cloud, isolasi teks pengguna sebagai *untrusted data* (anti *indirect prompt injection*), kalkulasi rumus/skor via **AST deterministik tanpa `eval()`**, enkripsi PII at-rest (`AES-256-GCM`) & cache offline PWA (`IndexedDB` WebCrypto), *Workspace Trust* Antigravity v2.43, serta anotasi `readOnlyHint: true` pada `openrouter-mcp` v1.2.0.
+### Pembaruan Utama v16.0 (30 Desember 2026):
+1. **Arsitektur *Multi-Lane SDLC* & *Spec-Before-Code* (`pigo init-lanes` & `pigo spec`)**:
+   - Memecah satu proyek software menjadi beberapa ruang chat **paralel, simultan, bertahap, dan tersinkron** tanpa saling menimpa: **Chat = Jalur Kerja (*Lane*)**, **Repo (`docs/01–05`, `claude/STATUS.md`, `.agents/task.md`) = *Single Source of Truth* (SSOT)**.
+   - Otomasi pembuatan lane idempotent lewat Antigravity `ConversationService` ([`scripts/init_sdlc_lanes.ps1`](scripts/init_sdlc_lanes.ps1)) dengan *fallback* kartu pembuka chat.
+   - Rantai keterlacakan wajib (adaptasi `Harrypatria/senior-fde`): `REQ-xxx` (`docs/02_PRD_SRS.md`) → `DFD/ERD/Flow` (`docs/03_DIAGRAMS.md`) → `TASK-xxx` (`.agents/task.md`) → `Commit/PR` → `TC-xxx` (`docs/04_UAT_LOG.md`).
+2. **Disiplin Serah Terima 5-Field & Rilis *Patch-Overlay* (`check → apply → verify → rollback`)**:
+   - Diangkat dari pengalaman proyek lapangan akhir Desember 2026 (`GEOMARKET-003` & `PAL1-PORTAL-005`): mengganti rantai ZIP manual dan daemon memori pihak ketiga dengan **Kartu Serah Terima 5-Field** di `claude/STATUS.md` (**`BASELINE`, `DONE`, `DO_NOT_RERUN`, `BLOCKED`, `NEXT`**).
+   - Pemisahan tegas bukti pengujian **LOKAL** vs **STAGING/LIVE**, larangan memalsukan peran uji dengan akun admin (tulis `BLOCKED`), dan paket deploy inkremental ber-`SHA256SUMS` dijalankan user non-root (`umask 077`).
+3. **Batas Anggaran *Workflow* & Keamanan AGY v2.43.1+**:
+   - Pembatasan eksplisit `run_workflow`: maks **8–10 agen paralel/fase**, tier hemat (`flash_lite`/`flash`/`Helium`), maks **2 percobaan** per tanda tangan galat identik, dan subagen non-interaktif bawaan (selaras rilis IDE Ext v1.6.2 & *Prompt Cache Stability*).
+4. **Kuartet Gemini 4, Antigravity Android, `DESIGN.md` Anti-Slop & UU PDP**:
+   - Seluruh keunggulan v15.0 dipertahankan: Executor hemat token `Gemini Helium` (>40% lebih hemat output token), *Mobile-Triage Friendly* (maks 3 butir keputusan), `android-cli`/`compose-preview`, `DESIGN.md` + 10 aturan Anti-Slop, `PIIRedactor`, anti-`eval()`, enkripsi PII `AES-256-GCM`, serta proteksi Apache + Nginx + Docker.
 
 ---
 
-## Arsitektur Komando Kuartet Gemini 4 & Lintas-Permukaan (Desktop + Android)
+## Arsitektur *Multi-Lane SDLC* (Full 6-Lane & Lean 3-Lane)
 
 ```mermaid
-flowchart TD
-    U["Pengguna: Desktop AGY v2.43 / CLI / Antigravity Android<br/>(Remote Control WebRTC & Cloud Remote Agents)"] --> O["Orchestrator Planner: Gemini 4 Carbon / Neon High<br/>(Arsitektur, Audit Keamanan, Sintesis Riset & Keputusan Gate)"]
-    
-    O -->|Handoff Eksekusi >40% Hemat Token| E["Default Executor: Gemini 4 Helium (fallback Hydrogen)<br/>(Edit Kode Presisi, Search, Build & Test CLI)"]
-    O -->|Eksplorasi >3 Langkah & Fresh-Eyes Review| R["Subagen: research (Read-Only, Konteks Segar)"]
-    O -->|Uji UI Web/PWA, DESIGN.md & Cek 403/404| B["Subagen: browser (Model Cepat: Helium / flash)"]
-    O -->|Proyek Kotlin / Android Native| A["Android Suite: android-cli · device-hub · compose-preview"]
-    O -->|Modul Paralel & Ekstraksi >=5 File/PDF| W["Subagen self (Git Worktree 'share') & Python run_workflow"]
-    O <-->|claude/STATUS.md · PAKET KAJIAN · Log PICO| P["Claude Hub (PICO v4.3) & OpenRouter Red-Team v1.2"]
+flowchart LR
+    L0["L0: 00-HUB<br/>claude/STATUS.md · task.md"] --> L1["L1: 01-RANCANGAN<br/>01_RANCANGAN_ADR.md · DESIGN.md"]
+    L0 --> L2["L2: 02-SPEC-DIAGRAM (Paralel L1)<br/>02_PRD_SRS.md · 03_DIAGRAMS.md"]
+    L1 --> L3["L3: 03-DEV<br/>src/ · app/ · tests/ (feat/...)"]
+    L2 --> L3
+    L3 --> L4["L4: 04-FIX-UAT (Paralel/Iteratif)<br/>04_UAT_LOG.md · fix/..."]
+    L4 --> L5["L5: 05-PROD<br/>deploy/ · 05_DEPLOY_LOG.md (OWNER GO)"]
+    L5 -.->|Kartu Serah Terima 5-Field| L0
 ```
+
+| Mode | Jumlah Lane | Daftar Chat Standar | Cocok Untuk |
+|---|---|---|---|
+| **Full Mode** | 6 lane | `00-HUB`, `01-RANCANGAN`, `02-SPEC-DIAGRAM`, `03-DEV`, `04-FIX-UAT`, `05-PROD` | Proyek menengah–besar, multi-tim, staging & produksi aktif |
+| **Lean Mode** | 3 lane | `01-SPEC` (L1+L2), `02-DEV-FIX` (L3+L4), `03-PROD` (L5) | Proyek kecil, prototipe cepat, atau riset eksploratif |
+
+Rincian lengkap aturan *Single-Writer* & `ConversationService`: [`skills/pico/references/sdlc-multi-lane.md`](skills/pico/references/sdlc-multi-lane.md).
+
+---
+
+## Audit 7 Referensi Baru (30 Desember 2026)
+
+| Referensi / Repo | Keputusan | Ringkasan Alasan |
+|---|---|---|
+| `Leonxlnx/taste-skill` | **Adaptasi** (aktif) | Sudah diserap ke `desain-ui-antislop.md` & `DESIGN.md` tanpa menambah MCP/CLI berat |
+| `Harrypatria/senior-fde` | **Adaptasi** | Mengadopsi disiplin *spec-before-code* & rantai keterlacakan `REQ→Diagram→TASK→PR→TC`; tidak menjalankan `npx senior-fde` |
+| `FarhanMuhammadS/kumpulan-template-prd` | **Tolak** (tidak publik) | Digantikan template lokal ramping `docs/02_PRD_SRS.md` & `docs/03_DIAGRAMS.md` (Mermaid native) |
+| `andycungkrinx91/konoha` | **Adaptasi** (re-audit) | Tetap hindari daemon LangGraph/SQLite tumpang tindih; ambil batas *ask-first* & disiplin anggaran token |
+| `thedotmack/claude-mem` | **Tolak pasang, adaptasi konsep** | Telemetri PostHog default ON, hook `SessionStart` global, auto-update, & risiko `uvx` dinamis; konsepnya diganti Kartu Serah Terima 5-field nol-daemon |
+| `K-Dense-AI/scientific-agent-skills` | **Adaptasi selektif** | Hindari instalasi massal 170+ skill bio/kimia; pola `SKILL.md` modular + skrip deterministik lokal diserap ke riset |
+| Daftar referensi UI (`outclass`, `thinkui`, `impeccable`, dll.) | **Adaptasi aturan / Tolak MCP** | Aturan sudah tercakup di `DESIGN.md`; scraping situs & `thinkui.xyz` MCP tetap ditolak |
 
 ---
 
 ## Protokol Identitas Wajib (Header & Footer Stamp)
 
 **Pembuka Respons (Baris Pertama):**
-> 🛡️ **PiGO Framework v15.0** *(Berlaku: 23 Desember 2026)* | **Governance:** PIOM-SDCM v0.9 · PICO v4.3 · PRF v1.0
+> 🛡️ **PiGO Framework v16.0** *(Berlaku: 30 Desember 2026)* | **Governance:** PIOM-SDCM v0.9 · PICO v4.3 · PRF v1.0
 
 **Penutup Respons (Baris Terakhir):**
 ```markdown
 ---
-⚡ **PiGO v15.0 Active** *(Eff: 23 Des 2026)* · **Verifikasi:** `<Lolos / Sebagian / Belum / N/A>` · **Wadah:** `<Nama Proyek / Global>` · **Status:** `<Selesai / In-Progress / Menunggu Keputusan>`
+⚡ **PiGO v16.0 Active** *(Eff: 30 Des 2026)* · **Verifikasi:** `<Lolos / Sebagian / Belum / N/A>` · **Wadah:** `<Nama Proyek / Global>` · **Status:** `<Selesai / In-Progress / Menunggu Keputusan>`
 ```
 
 ---
 
-## Pintasan Perintah PiGO (PiGO Shortcuts v15.0)
+## Pintasan Perintah PiGO (PiGO Shortcuts v16.0)
 
 | Perintah | Deskripsi Tindakan Otonom Agen |
 |---|---|
-| `pigo run [tugas]` | Baca `claude/STATUS.md`, `DESIGN.md`, & `.agents/working.md`, lalu eksekusi fitur (*Planner $\rightarrow$ Helium Executor*) |
+| `pigo init-lanes [full\|lean]` | Buat ruang chat lane idempotent via `scripts/init_sdlc_lanes.ps1` (`ConversationService` lokal + fallback kartu) |
+| `pigo spec [topik]` | Susun `docs/01_RANCANGAN_ADR.md`, `02_PRD_SRS.md` (`REQ-xxx`), & `03_DIAGRAMS.md` (Mermaid) sebelum coding MVP |
+| `pigo run [tugas]` | Baca `claude/STATUS.md` (`DO_NOT_RERUN`/`BLOCKED`), `DESIGN.md`, & `docs/`, lalu eksekusi fitur (*Planner → Helium*) |
 | `pigo ui [halaman]` | Bangun/poles antarmuka berstandar `DESIGN.md` & 10 aturan deterministik *Anti-UI-Slop* + verifikasi visual |
-| `pigo android [tugas]` | Buat/uji aplikasi Android via `android-cli`, render `@Preview` Compose, & inspeksi layar Device Hub (`android layout/screen`) |
-| `pigo fix [isu]` | Diagnosis akar error, perbaiki tanpa merusak signature publik, dan uji ulang hingga gejala hilang |
-| `pigo riset [jenis/topik]` | Jalankan telaah pustaka (**01–11 Jenis Review**), protokol PRISMA/PCC/SPIDER, & *Claim–Evidence Matrix* PRF |
+| `pigo android [tugas]` | Buat/uji aplikasi Android via `android-cli`, render `@Preview` Compose, & inspeksi layar Device Hub |
+| `pigo fix [isu]` | Diagnosis akar error, catat `TC-xxx` di `docs/04_UAT_LOG.md` (tulis `BLOCKED` bila peran uji belum ada), & uji ulang |
+| `pigo riset [jenis/topik]` | Jalankan telaah pustaka (**01–11 Jenis Review**), *budgeted* `run_workflow`, & *Claim–Evidence Matrix* PRF |
 | `pigo kajian [topik]` | Buat atau kerjakan **PAKET KAJIAN** sesuai PICO v4.3 + hasilkan baris `Log PICO` untuk *PICO Monitor* |
-| `pigo test` | Jalankan Gerbang Verifikasi sintaks/unit CLI (`php -l`, `npm test`, `tsc --noEmit`, `unittest`/`pytest`, `gradlew`) |
-| `pigo preflight` | Cek pra-rilis: nol sandi demo, bebas klaim semu, blokir Apache+Nginx+`claude/`+`storage/`, PII Redaction, & UU PDP |
-| `pigo deploy` | Siapkan **Paket Deploy Satu Pintu** (pra-deploy, backup kode+DB, skrip deploy idempotent, rollback, & cek `403/404`) |
-| `pigo audit [target]` | Audit kerentanan kode/LLM/PWA atau audit skema alat & hook lokal MCP/plugin pihak ketiga (`katalog-skill.md`) |
-| `pigo sync` / `pigo pack` | `sync`: perbarui `claude/STATUS.md` & memori tanpa ZIP baru · `pack`: kemas paket rilis bersih (`build_upload.ps1`) |
+| `pigo test` / `pigo preflight` | `test`: uji CLI `0 gagal` · `preflight`: nol sandi demo, blokir `docs/`+`claude/`+`storage/`, PII Redaction & UU PDP |
+| `pigo deploy` / `pigo pack` | `deploy`: **Patch-Overlay** (`check→apply→verify→rollback`, `SHA256SUMS`, non-root `umask 077`) · `pack`: rilis bersih |
+| `pigo audit` / `pigo sync` | `audit`: kerentanan kode/LLM/MCP · `sync`: perbarui Kartu Serah Terima 5-field di `claude/STATUS.md` tanpa ZIP baru |
 
 ---
 
@@ -81,9 +104,9 @@ flowchart TD
 |---|---|---|
 | v1.0 - v10.0 | Fondasi OWASP, Clean MVC, Autonomous Goal-Pursuing & Zero-Friction PiGO | Jul - Sep 2026 |
 | v11.0 - v13.4 | Resilience Engine, Multi-Tier Collaboration, Fail-Closed CI & PIOM DSOM-009 | Okt - 1 Nov 2026 |
-| v14.0 - v14.1 | Jembatan PICO, Header/Footer Stamp Wajib, Apache+Nginx UU PDP & PRF 11-Review Engine | 20 - 25 Nov 2026 |
-| v14.2 | Trio Gemini 4, Sinkronisasi PICO v4.3 (`claude/STATUS.md`), UX Lapangan & Paket Deploy Satu Pintu | 6 Des 2026 |
-| **v15.0** | **Kuartet Gemini 4 + Executor Hemat Token `Gemini Helium`, Dukungan Penuh Antigravity Android (Mobile Triage & Native Android CLI/Compose), Spesifikasi `DESIGN.md` Anti-Slop, serta Keamanan Fitur AI (`PIIRedactor`, Anti-`eval()`, Encrypted Offline PWA & Workspace Trust)** | **23 Des 2026** |
+| v14.0 - v14.2 | Jembatan PICO v4.3, Header/Footer Stamp, Apache+Nginx UU PDP, Trio Gemini 4 & PRF 11-Review | 20 Nov - 6 Des 2026 |
+| v15.0 | Kuartet Gemini 4 + `Gemini Helium`, AGY Android Ready, `DESIGN.md` Anti-Slop, `PIIRedactor` & Workspace Trust | 23 Des 2026 |
+| **v16.0** | **Multi-Lane SDLC (6/3 lane + `ConversationService`), *Spec-Before-Code* (`docs/01–05`), Kartu Serah Terima 5-Field (`DO_NOT_RERUN`/`BLOCKED`), *Patch-Overlay Deploy*, & Budget `run_workflow` (AGY v2.43.1+)** | **30 Des 2026** |
 
 ---
 
@@ -91,7 +114,8 @@ flowchart TD
 
 | Rilis | Berkas Arsip | Hash SHA256 |
 |---|---|---|
-| **v15.0** | `model_kerja_v15.0_helium_android_designmd.zip` | `A73C8BC3E146830277B72EE4AD8F4058A1F1B421425BA3D5B249951C6EF7F0E3` |
+| **v16.0** | `model_kerja_v16.0_multilane_sdlc.zip` | `446B12A6A60BD1A2A6880D159D7D41B15981CC4B9C3A3256922F61597D457F30` |
+| v15.0 | `model_kerja_v15.0_helium_android_designmd.zip` | `A73C8BC3E146830277B72EE4AD8F4058A1F1B421425BA3D5B249951C6EF7F0E3` |
 | v14.2 | `model_kerja_v14.2_gemini4_trio_pico43.zip` | `C2FA9C5958BDFBBF058076E37C33E55A1AE58AA2E4AA8E9E82BD0ECC16FF3AFC` |
 | v14.1 | `model_kerja_v14.1_carbon_orchestrator_prf.zip` | `6433AB47AD6E6D385A28B3B5B7180182FB7CB28B896D84B73093DFC341B649D9` |
 
