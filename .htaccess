@@ -1,5 +1,5 @@
 # ==============================================================================
-# PiGO Framework — Root .htaccess (v15.0 Security Hardened)
+# PiGO Framework — Root .htaccess (v17.0 Security Hardened + Sentinel Ready)
 # ==============================================================================
 
 DirectoryIndex index.php
@@ -11,10 +11,26 @@ Options -Indexes
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    # Default portal privat (anti-crawler & anti-AI indexing).
+    # Hapus/sesuaikan baris X-Robots-Tag ini hanya untuk halaman landing publik yang memang ingin diindeks Google.
+    Header always set X-Robots-Tag "noindex, nofollow, noai, noimageai"
     Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:;"
 </IfModule>
 
-# 2. PEMBLOKIRAN BERKAS SENSITIF & KONFIGURASI
+# 1B. OPSIONAL STAGING LITESPEED ANTI-CACHE (Aktifkan khusus server staging/UAT, pelajaran kasus faip 2027-01-02)
+# <IfModule LiteSpeed>
+#     CacheDisable public /
+# </IfModule>
+# <IfModule mod_expires.c>
+#     ExpiresActive Off
+# </IfModule>
+# <IfModule mod_headers.c>
+#     Header always set Cache-Control "no-cache, no-store, must-revalidate"
+#     Header always set Pragma "no-cache"
+#     Header always set Expires "0"
+# </IfModule>
+
+# 2. PEMBLOKIRAN BERKAS SENSITIF, BLUEPRINT & KONFIGURASI (ZERO-BLUEPRINT LEAKAGE)
 <FilesMatch "^\.(env|env\..*|cursorrules|gitignore|dockerignore|git.*)$">
     <IfModule mod_authz_core.c>
         Require all denied
@@ -25,7 +41,7 @@ Options -Indexes
     </IfModule>
 </FilesMatch>
 
-<FilesMatch "^(install\.php|docker-compose\.ya?ml|Dockerfile|composer\.(json|lock)|package(-lock)?\.json)$">
+<FilesMatch "^(install\.php|docker-compose\.ya?ml|Dockerfile|composer\.(json|lock)|package(-lock)?\.json|tsconfig\.json|phpunit\.xml)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
@@ -35,7 +51,7 @@ Options -Indexes
     </IfModule>
 </FilesMatch>
 
-<FilesMatch "\.(sql|bak|old|log|rar|zip|tar|gz|md|ps1|sh|lock|example|yaml|yml)$">
+<FilesMatch "\.(sql|bak|old|log|rar|zip|tar|gz|tgz|map|md|ps1|sh|lock|example|yaml|yml)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
@@ -45,8 +61,8 @@ Options -Indexes
     </IfModule>
 </FilesMatch>
 
-# 3. PROTEKSI DIREKTORI INTERNAL SISTEM, STORAGE, BACKUPS, AI WORKER & STATUS
+# 3. PROTEKSI DIREKTORI INTERNAL SISTEM, STORAGE, BACKUPS, SCRIPTS, TESTS, AI WORKER & STATUS
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^(config|src|migrations|vendor|storage|backups|ai-worker|rule-packs|docker|docs|logs|scratch|_ai_context|claude|deploy|\.agents)/.*$ - [F,L]
+    RewriteRule ^(config|src|migrations|vendor|storage|backups|ai-worker|rule-packs|docker|docs|scripts|tests|logs|scratch|_ai_context|claude|deploy|\.agents)/.*$ - [F,L]
 </IfModule>

@@ -1,6 +1,6 @@
 ﻿# ==============================================================================
-# build_upload.ps1 — PiGO Framework v15.0
-# Pengemasan Paket Rilis Live Production (Clean Release Packager)
+# build_upload.ps1 — PiGO Framework v17.0
+# Pengemasan Paket Rilis Live Production (Clean Release Packager — Zero-Blueprint Leakage)
 # ==============================================================================
 
 param(
@@ -12,8 +12,8 @@ $date     = Get-Date -Format "yyyyMMdd_HHmm"
 $output   = "dist_upload_$date.zip"
 $rootPath = $PSScriptRoot
 
-# Kecualikan seluruh berkas dev, memori/desain AI (.agents, claude/STATUS.md, AGENTS.md, CLAUDE.md, DESIGN.md), backup, docker dev, & rahasia
-$baseExclude = "(?i)working\.md|task\.md|STATUS\.md|AGENTS\.md|CLAUDE\.md|DESIGN\.md|COLLABORATION_GUIDE\.md|implementation_plan\.md|walkthrough\.md|_ai_context|\\claude\\|\\\.agents\\|\\\.github\\|\\deploy\\|\\backups\\|\.ai_draft|\.cursorrules|\.dockerignore|docker-compose\.ya?ml|nginx\.conf\.example|build_upload\.ps1|Thumbs\.db|\.DS_Store|\.vscode|\.idea|dist_upload.*\.zip|.*\.tar\.gz$|\.rar$|\.old$|\.bak$|\.tmp$|\.lock$|\.env$|\.env\..*|\\logs\\|\\scratch\\|\\\.git\\"
+# Zero-Blueprint Leakage: kecualikan seluruh berkas dev, memori/desain AI, docs, scripts, tests, source map, backup, docker dev, & rahasia
+$baseExclude = "(?i)working\.md|task\.md|STATUS\.md|AGENTS\.md|CLAUDE\.md|DESIGN\.md|COLLABORATION_GUIDE\.md|README\.md|RELEASE_MANIFEST\.md|implementation_plan\.md|walkthrough\.md|_ai_context|\\claude\\|\\\.agents\\|\\\.github\\|\\docs\\|\\scripts\\|\\tests\\|\\deploy\\|\\backups\\|\.ai_draft|\.cursorrules|\.dockerignore|docker-compose\.ya?ml|nginx\.conf\.example|build_upload\.ps1|phpunit\.xml|playwright\.config\..*|tsconfig\.json|Thumbs\.db|\.DS_Store|\.vscode|\.idea|dist_upload.*\.zip|.*\.tar\.gz$|.*\.tgz$|.*\.map$|\.rar$|\.old$|\.bak$|\.tmp$|\.lock$|\.env$|\.env\..*|\\logs\\|\\scratch\\|\\\.git\\"
 
 $excludePatterns = $baseExclude
 if (-not $IncludeMigrations) {
@@ -24,8 +24,8 @@ if (-not $IncludeVendor) {
 }
 
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "  PIGO v15.0 CLEAN PRODUCTION RELEASE PACKAGER" -ForegroundColor Cyan
-Write-Host "  Target Arsip: $output" -ForegroundColor Cyan
+Write-Host "  PIGO v17.0 CLEAN PRODUCTION RELEASE PACKAGER" -ForegroundColor Cyan
+Write-Host "  Mode: Zero-Blueprint Leakage | Target: $output" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 
 Push-Location $rootPath

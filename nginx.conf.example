@@ -1,5 +1,5 @@
 # ==============================================================================
-# PiGO Framework v15.0 — Nginx Security Snippet (nginx.conf.example)
+# PiGO Framework v17.0 — Nginx Security Snippet (nginx.conf.example)
 # Pasang aturan ini di dalam setiap blok server { ... } (HTTP, HTTPS, & Varnish)
 # karena Nginx TIDAK membaca berkas .htaccess Apache!
 # ==============================================================================
@@ -10,25 +10,34 @@ add_header X-Frame-Options "SAMEORIGIN" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
 
+# Default portal privat (anti-crawler & anti-AI indexing).
+# Hapus/sesuaikan baris ini hanya untuk halaman landing publik yang memang ingin diindeks Google.
+add_header X-Robots-Tag "noindex, nofollow, noai, noimageai" always;
+
+# Opsional staging anti-cache (aktifkan khusus server staging/UAT):
+# add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+# add_header Pragma "no-cache" always;
+# add_header Expires "0" always;
+
 # 2. Blokir Berkas Tersembunyi (.env, .env.*, .git, .agents, .cursorrules, .dockerignore)
 location ~ /\.(?!well-known) {
     deny all;
     return 404;
 }
 
-# 3. Blokir Direktori Internal Aplikasi, Storage Privat, Backups, Mikroservis AI & Status PICO
-location ~* ^/(config|src|migrations|vendor|storage|backups|ai-worker|rule-packs|docker|docs|logs|scratch|_ai_context|claude|deploy)/ {
+# 3. Blokir Direktori Internal Aplikasi, Storage Privat, Scripts, Tests, Backups, AI Worker & Status PICO
+location ~* ^/(config|src|migrations|vendor|storage|backups|ai-worker|rule-packs|docker|docs|scripts|tests|logs|scratch|_ai_context|claude|deploy)/ {
     deny all;
     return 404;
 }
 
-# 4. Blokir Dump Database, Arsip (.zip/.tar.gz), Skrip Deploy, Manifest & Dokumen Internal
-location ~* \.(sql|bak|old|log|rar|zip|tar|gz|md|ps1|sh|lock|example|ya?ml)$ {
+# 4. Blokir Dump Database, Arsip (.zip/.tar.gz/.tgz), Source Map (.map), Skrip Deploy, Manifest & Dokumen Internal
+location ~* \.(sql|bak|old|log|rar|zip|tar|gz|tgz|map|md|ps1|sh|lock|example|ya?ml)$ {
     deny all;
     return 404;
 }
 
-location ~* ^/(install\.php|composer\.(json|lock)|package(-lock)?\.json|Dockerfile)$ {
+location ~* ^/(install\.php|composer\.(json|lock)|package(-lock)?\.json|tsconfig\.json|phpunit\.xml|Dockerfile)$ {
     deny all;
     return 404;
 }

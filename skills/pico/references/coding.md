@@ -34,11 +34,17 @@ Bila uji tidak bisa dijalankan (misalnya MySQL tidak tersedia), tulis apa yang d
 ## CI minimum di repo proyek
 Uji yang hanya bisa jalan di server (misalnya butuh MySQL) membuat verifikasi berhenti di "sebagian". Karena itu setiap repo proyek coding punya satu alur GitHub Actions (`.github/workflows/ci.yml`) yang menjalankan uji dan lint yang sudah ada di repo, termasuk layanan basis data bila diperlukan. Alur itu ditambahkan lewat PR biasa pada tugas coding pertama di repo yang belum punya CI. Bila CI tidak bisa dipasang, catat alasannya di `claude/STATUS.md`.
 
+## Eksekusi Bebas Friksi Administratif & Konfigurasi Izin Antigravity (`Auto` + Allowlist)
+Agar alur pengembangan tidak terhambat konfirmasi administratif yang tidak perlu:
+- **Otonom Penuh (Tanpa Bertanya):** pembacaan DB/status/berkas, edit kode/dokumen terfokus, *refactor*/bugfix internal, uji CLI/CI/browser, `pigo spec`, `pigo sync`, `pigo preflight`, pembuatan cabang, dan pembukaan PR — kerjakan tuntas lalu laporkan ringkas.
+- **Berhenti HANYA untuk *Emergency / Hard Boundaries*:** deploy/mutasi live produksi (`OWNER GO`), `DROP`/`TRUNCATE`, hapus permanen, `push --force`/`reset --hard`, ubah signature API/RBAC/formula nilai/keuangan, ubah `~/.gemini`/`~/.claude`, atau kirim PII/kredensial/Scopus mentah ke luar. Sajikan **Kartu Keputusan Darurat** (maks 3 butir + `[Rekomendasi]`) agar mudah disetujui 1-tap lewat **Antigravity Android** (*Needs you*).
+- **Resep Izin Antigravity App (`Settings → Permissions`):** gunakan preset **`Auto`** (bukan `Turbo`) dan tambahkan allowlist perintah baca/lint/test aman (misal `git`, `php -l`, `npm test`, `python`, `node --check`). Urutan evaluasi selalu **`Deny > Ask > Allow`**.
+
 ## Paket deploy
 Deploy ke server live selalu ditanyakan (inti bagian 5), tetapi disiapkan sampai pemilik cukup menyetujui sekali. Satu paket berisi:
-1. **Cek pra-deploy:** cabang yang dirilis sudah di-merge, CI hijau, migrasi basis data diuji, cadangan basis data dan berkas dibuat.
-2. **Langkah deploy:** satu skrip atau satu daftar perintah yang bisa ditempel ke terminal server, tanpa kredensial tertulis.
+1. **Cek pra-deploy:** cabang yang dirilis sudah di-merge, CI hijau, migrasi basis data diuji, cadangan basis data dan berkas dibuat, serta **Zero-Blueprint Leakage** (bebas `.git/`, `docs/`, `claude/`, `.agents/`, `AGENTS.md`, `DESIGN.md`, `scripts/`, `tests/`, `.map`, `.tar.gz`/`.tgz`).
+2. **Langkah deploy:** satu skrip *Patch-Overlay* (`check → apply → verify → rollback`, `SHA256SUMS`, user non-root `umask 077`) yang bisa ditempel ke terminal server, tanpa kredensial tertulis.
 3. **Cara kembali:** perintah untuk memulihkan rilis dan basis data sebelumnya.
-4. **Cek pasca-deploy:** halaman utama dan alur kunci dibuka; `.env`, `config/`, `docs/`, cadangan, dan berkas internal lain menjawab 403 atau 404 dari luar; tidak ada akun dengan sandi bawaan; log galat server diperiksa.
+4. **Cek pasca-deploy:** halaman utama dan alur kunci dibuka; `.env`, `config/`, `docs/`, `claude/`, `scripts/`, `tests/`, cadangan, dan berkas internal lain menjawab `403` atau `404` dari luar; header anti-cache staging (LiteSpeed `CacheDisable public /` + `ExpiresActive Off` + `no-store` + *cache-busting* `?v=x.y.z`) atau header `X-Robots-Tag: noindex, nofollow, noai, noimageai` portal privat aktif; tidak ada akun dengan sandi bawaan; log galat server diperiksa.
 
 Hasil cek pasca-deploy masuk ke field `bukti` di monitoring. Bila agen bisa menjalankan deploy sendiri (misalnya lewat sesi Remote Control yang disetujui pemilik), paket yang sama tetap dipakai.

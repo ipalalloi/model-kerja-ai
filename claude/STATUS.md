@@ -4,7 +4,7 @@ Diperbarui: YYYY-MM-DD
 
 ## Kondisi
 - Wadah: repo `ipalalloi/<nama-repo>`
-- Tata kelola: PiGO v16.0 · PICO v4.3 · Multi-Lane SDLC (`docs/01–05`)
+- Tata kelola: PiGO v17.0 · PICO v4.3 · Multi-Lane SDLC (`docs/01–05`) · PiGO Sentinel
 - Ringkasan status modul, pengujian lokal/CI, dan kesiapan rilis (tanpa kredensial).
 
 ## Kartu Serah Terima 5-Field (*Lane Handoff Card*)
@@ -20,3 +20,4 @@ Diperbarui: YYYY-MM-DD
 ## Langkah Berikutnya
 1. [Lengkapi `docs/01–03` via `pigo spec` sebelum coding MVP]
 2. [Siapkan jalur chat via `pigo init-lanes full` atau `lean`]
+3. [Audit *Zero-Blueprint Leakage* & Sentinel via `pigo sentinel audit` sebelum rilis]

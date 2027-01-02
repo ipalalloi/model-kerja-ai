@@ -1,13 +1,13 @@
 ﻿# ==============================================================================
-# PiGO Framework Auto-Sync & Release Tool (v16.0+)
+# PiGO Framework Auto-Sync & Release Tool (v17.0+)
 # Menjamin template lokal, seluruh proyek aktif, Global Rules/Skills, docs/01-05,
 # scripts/init_sdlc_lanes.ps1, repositori GitHub, deskripsi About, dan hash SHA256
 # selalu sinkron 100% secara non-destruktif.
 # ==============================================================================
 
 param(
-    [string]$Version = "v16.0",
-    [string]$ReleaseTitle = "Multi-Lane SDLC, Spec-Before-Code, Patch-Overlay Deploy & Budget Workflow"
+    [string]$Version = "v17.0",
+    [string]$ReleaseTitle = "Zero-Admin-Friction, PiGO Sentinel Protection, AGY 1.6.7 & Repo Hygiene"
 )
 
 $ErrorActionPreference = "Stop"
@@ -17,7 +17,7 @@ $baseDir = "D:\AI-Work-Teams\antigravity\model-kerja-ai"
 $templateDir = "D:\Data_web\spmi_pemetaan_app\_project_template"
 $globalRules = "C:\Users\IPalalloi\.gemini\config\rules"
 $globalSkills = "C:\Users\IPalalloi\.gemini\config\skills"
-$zipPath = "D:\AI-Work-Teams\antigravity\model_kerja_${Version}_multilane_sdlc.zip"
+$zipPath = "D:\AI-Work-Teams\antigravity\model_kerja_${Version}_zero_friction_sentinel.zip"
 
 # 1. Sinkronkan Skills & Template Internal
 Copy-Item "$templateDir\AGENTS.md" -Destination "$templateDir\.agents\AGENTS.md" -Force
@@ -32,7 +32,7 @@ Compress-Archive -Path "$templateDir\*" -DestinationPath $zipPath -Force
 $sha256 = (Get-FileHash $zipPath -Algorithm SHA256).Hash
 Write-Host ">>> SHA256 Hash: $sha256" -ForegroundColor Green
 
-# 3. Sinkronisasi ke Seluruh Proyek Lokal Aktif (NON-DESTRUKTIF: tidak menimpa claude/STATUS.md, DESIGN.md, atau docs/ yang sudah ada!)
+# 3. Sinkronisasi ke Seluruh Proyek Lokal Aktif (NON-DESTRUKTIF: tidak menimpa claude/STATUS.md, DESIGN.md, docs/, .htaccess, atau build_upload.ps1 yang sudah ada!)
 $projects = @(
     "D:\Data_web\spmi_pemetaan_app",
     "D:\Data_web\SIMPEL",
@@ -107,14 +107,14 @@ try {
     }
 
     $readme = Get-Content "$baseDir\README.md" -Raw -Encoding UTF8
-    $readme = $readme -replace '\{\{V16_0_SHA256\}\}', $sha256
+    $readme = $readme -replace '\{\{V17_0_SHA256\}\}', $sha256
     [System.IO.File]::WriteAllText("$baseDir\README.md", $readme, (New-Object System.Text.UTF8Encoding($false)))
 
     git add -A
     git commit -m "feat($Version): release PiGO Framework $Version — $ReleaseTitle (SHA256: $sha256)"
     git push origin main
 
-    $desc = "PiGO Framework $Version Enterprise (Eff: 30 Dec 2026) — Multi-Lane SDLC (6/3 lanes), Spec-Before-Code (docs/01-05), Patch-Overlay Deploy, Gemini 4 Quartet, AGY Android Ready, PICO v4.3 & PRF 11-Review"
+    $desc = "PiGO Framework $Version Enterprise (Eff: 2 Jan 2027) — Zero-Admin-Friction, PiGO Sentinel (irfan.palalloi.web.id), Multi-Lane SDLC, AGY CLI 1.6.7, Gemini 4 Quartet, PICO v4.3 & PRF 11-Review"
     gh repo edit ipalalloi/model-kerja-ai --description "$desc"
 } finally {
     Pop-Location

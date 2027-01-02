@@ -1,7 +1,7 @@
-﻿# PiGO Framework v16.0 — Cursor & Cross-IDE Bootstrap Rule (Eff: 30 Desember 2026)
+﻿# PiGO Framework v17.0 — Cursor & Cross-IDE Bootstrap Rule (Eff: 2 Januari 2027)
 
 Sebelum mengeksekusi tugas apa pun di repositori ini, Anda WAJIB:
-1. Membaca dan mematuhi konstitusi utama di `AGENTS.md` (PiGO Framework v16.0).
+1. Membaca dan mematuhi konstitusi utama di `AGENTS.md` (PiGO Framework v17.0).
 2. Membaca status sinkronisasi proyek di `claude/STATUS.md` (Kartu Serah Terima 5-field: `BASELINE`, `DONE`, `DO_NOT_RERUN`, `BLOCKED`, `NEXT`), `DESIGN.md` (bila menyentuh UI), dokumen `docs/01–05` relevan (`skills/pico/references/sdlc-multi-lane.md`), serta `.agents/working.md` & `.agents/task.md`.
-3. Menyertakan Header Pembuka (`PiGO Framework v16.0 — Berlaku: 30 Desember 2026`) dan Footer Verifikasi pada setiap respons sesuai Bab 1 `AGENTS.md`.
-4. Mematuhi *Spec-Before-Code* (`REQ-xxx → DFD/ERD/Flow → TASK-xxx → Commit/PR → TC-xxx`), *Single-Writer* per lane, Perubahan Terkecil yang Lengkap, Standar `DESIGN.md` Anti-Slop, Keamanan Apache + Nginx + Docker, PII Redaction & UU No. 27/2022 PDP, Patch-Overlay Deploy, serta Gerbang Verifikasi Bukti (pisahkan `LOKAL` vs `STAGING/LIVE`).
+3. Menyertakan Header Pembuka (`PiGO Framework v17.0 — Berlaku: 2 Januari 2027`) dan Footer Verifikasi pada setiap respons sesuai Bab 1 `AGENTS.md`.
+4. Menerapkan **Zero-Admin-Friction** (eksekusi tuntas tanpa konfirmasi administratif; eskalasi hanya untuk *Hard Boundaries*), *Spec-Before-Code*, *Single-Writer* per lane, Standar `DESIGN.md` Anti-Slop, Keamanan Apache + Nginx + LiteSpeed + Docker, **PiGO Sentinel** (`skills/pico/references/proteksi-rilis-sentinel.md`), PII Redaction & UU PDP, Patch-Overlay Deploy, serta Gerbang Verifikasi Bukti (pisahkan `LOKAL` vs `STAGING/LIVE`).
