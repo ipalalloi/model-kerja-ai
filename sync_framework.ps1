@@ -41,9 +41,22 @@ Compress-Archive -Path (Join-Path $TemplateDir "*") -DestinationPath $zipPath -F
 $sha256 = (Get-FileHash $zipPath -Algorithm SHA256).Hash
 Write-Host ">>> SHA256 Hash: $sha256" -ForegroundColor Green
 
-# 3. Sinkronisasi ke Seluruh Proyek Lokal Aktif (NON-DESTRUKTIF: tidak menimpa claude/STATUS.md, lane_state.json, DESIGN.md, docs/, .htaccess, atau build_upload.ps1 yang sudah ada!)
+# 2B. Perbarui sentinel-contract.json sebelum loop proyek (agar proyek seperti Sentinel_ipalalloi mendapat SHA256 terbaru)
+$contractPath = Join-Path $baseDir "sentinel-contract.json"
+if (Test-Path $contractPath) {
+    $contractRaw = Get-Content $contractPath -Raw -Encoding UTF8
+    $contract = $contractRaw | ConvertFrom-Json
+    $contract.framework_version = $Version
+    $contract.release_sha256 = $sha256
+    $contract.updated_at = $updatedUtc
+    $contractJson = $contract | ConvertTo-Json -Depth 6
+    [System.IO.File]::WriteAllText($contractPath, $contractJson + "`n", (New-Object System.Text.UTF8Encoding($false)))
+}
+
+# 3. Sinkronisasi ke Seluruh 22 Proyek Lokal Aktif (NON-DESTRUKTIF: tidak menimpa claude/STATUS.md, task.md, working.md, lane_state.json, DESIGN.md, docs/, .htaccess, atau build_upload.ps1 yang sudah ada!)
 $projectsRoot = Split-Path -Parent (Split-Path -Parent $TemplateDir)
 $projectNames = @(
+    # 12 proyek standar
     "spmi_pemetaan_app",
     "SIMPEL",
     "SIMPEL-C",
@@ -55,18 +68,41 @@ $projectNames = @(
     "dosen",
     "tutor",
     "simulasi_al",
-    "PiGO Nexus"
+    "PiGO Nexus",
+    # 10 proyek aktif / terbaru
+    "Sentinel_ipalalloi",
+    "faip",
+    "bimbingan",
+    "pembagian_matkul",
+    "ppdb",
+    "STOCK",
+    "WA_Gateway",
+    "ecommerce_netizen_palform",
+    "PalalloiWebID",
+    "Sulbar_Geo_Atlas"
 )
 foreach ($name in $projectNames) {
     $p = Join-Path $projectsRoot $name
     if (Test-Path $p) {
         Copy-Item (Join-Path $TemplateDir "AGENTS.md") -Destination (Join-Path $p "AGENTS.md") -Force
-        if (Test-Path (Join-Path $p ".agents")) {
-            Copy-Item (Join-Path $TemplateDir "AGENTS.md") -Destination (Join-Path $p ".agents\AGENTS.md") -Force
-            $pLaneState = Join-Path $p ".agents\lane_state.json"
-            if (-not (Test-Path $pLaneState)) {
-                Copy-Item (Join-Path $TemplateDir ".agents\lane_state.json") -Destination $pLaneState
+        $pAgents = Join-Path $p ".agents"
+        if (-not (Test-Path $pAgents)) { New-Item -ItemType Directory -Path $pAgents -Force | Out-Null }
+        Copy-Item (Join-Path $TemplateDir "AGENTS.md") -Destination (Join-Path $pAgents "AGENTS.md") -Force
+        $pLaneState = Join-Path $pAgents "lane_state.json"
+        if (-not (Test-Path $pLaneState)) {
+            Copy-Item (Join-Path $TemplateDir ".agents\lane_state.json") -Destination $pLaneState
+        }
+        $pSkills = Join-Path $pAgents "skills"
+        if (Test-Path $pSkills) {
+            foreach ($sk in @("pico", "pigo-shortcuts")) {
+                $dstSk = Join-Path $pSkills $sk
+                if (Test-Path $dstSk) { Remove-Item $dstSk -Recurse -Force }
+                Copy-Item (Join-Path $globalSkills $sk) -Destination $dstSk -Recurse -Force
             }
+        }
+        $pContract = Join-Path $p "sentinel-contract.json"
+        if ((Test-Path $pContract) -and (Test-Path $contractPath)) {
+            Copy-Item $contractPath -Destination $pContract -Force
         }
         Copy-Item (Join-Path $TemplateDir ".cursorrules") -Destination (Join-Path $p ".cursorrules") -Force
         if (-not (Test-Path (Join-Path $p "DESIGN.md"))) {
@@ -157,17 +193,7 @@ try {
         }
     }
 
-    # Perbarui sentinel-contract.json (framework_version, release_sha256 & updated_at)
-    $contractPath = Join-Path $baseDir "sentinel-contract.json"
-    if (Test-Path $contractPath) {
-        $contractRaw = Get-Content $contractPath -Raw -Encoding UTF8
-        $contract = $contractRaw | ConvertFrom-Json
-        $contract.framework_version = $Version
-        $contract.release_sha256 = $sha256
-        $contract.updated_at = $updatedUtc
-        $contractJson = $contract | ConvertTo-Json -Depth 6
-        [System.IO.File]::WriteAllText($contractPath, $contractJson + "`n", (New-Object System.Text.UTF8Encoding($false)))
-    }
+    # sentinel-contract.json sudah diperbarui pada Langkah 2B sebelum loop proyek.
 
     git add -A
     git commit -m "feat($Version): release PiGO Framework $Version — $ReleaseTitle (SHA256: $sha256)"
