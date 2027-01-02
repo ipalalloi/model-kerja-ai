@@ -22,7 +22,7 @@ Agen AI **WAJIB** menyertakan penanda versi aktif pada setiap respons tugas:
 ---
 
 ## 2. Multi-Lane SDLC & Disiplin *Spec-Before-Code* (`~/.gemini/config/skills/pico/references/sdlc-multi-lane.md`)
-1. **Chat = Jalur Kerja (*Lane*), Repo = SSOT**: Gunakan **Full Mode (6 lane: L0 HUB, L1 RANCANGAN, L2 SPEC–DIAGRAM, L3 DEV, L4 FIX–UAT, L5 PROD)** atau **Lean Mode (3 lane)** via `pigo init-lanes`. Terapkan *Single-Writer* per folder/berkas agar paralel tanpa tabrakan.
+1. **Chat = Jalur Kerja (*Lane*), Repo = SSOT & Auto-Private Repo**: Setiap mulai proyek baru, **wajib otomatis** inisialisasi repo GitHub **`private`** via `pigo new-project` (`scripts/init_project_repo.ps1`/`.sh`, cek `.gitignore` & nol `.env` sebelum push) agar tidak terlupa & sinkron lintas perangkat. Gunakan **Full Mode (6 lane: L0–L5)** atau **Lean Mode (3 lane)** via `pigo init-lanes` dengan *Single-Writer* per folder/berkas.
 2. **Rantai Keterlacakan**: Kunci spesifikasi minimum sebelum coding MVP: `REQ-xxx` (`docs/02_PRD_SRS.md`) → `DFD/ERD/Flow` (`docs/03_DIAGRAMS.md`) → `TASK-xxx` (`.agents/task.md`) → `Commit/PR` → `TC-xxx` (`docs/04_UAT_LOG.md`).
 3. **Kartu Serah Terima 5-Field & Anti-*Restart***: Perbarui `claude/STATUS.md` dengan **`BASELINE`, `DONE`, `DO_NOT_RERUN`, `BLOCKED`, `NEXT`**. Dilarang mengulang migrasi/seed selesai, dilarang memalsukan peran uji dengan admin (tulis `BLOCKED`), dan pisahkan bukti **LOKAL** vs **STAGING/LIVE**.
 

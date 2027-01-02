@@ -1,13 +1,14 @@
 ﻿# ==============================================================================
-# PiGO Framework Auto-Sync & Release Tool (v17.0+ — Portable Edition)
+# PiGO Framework Auto-Sync & Release Tool (v17.0+ — Portable Pure-Plugin Edition)
 # Menjamin template lokal, seluruh proyek aktif, Global Rules/Skills, plugin.json,
-# rules/AGENTS.md, docs/01-05, scripts/init_sdlc_lanes.ps1, repositori GitHub,
-# deskripsi About, dan hash SHA256 selalu sinkron 100% secara non-destruktif.
+# pure rules/AGENTS.md, standalone/rules/, sentinel-contract.json, docs/01-05,
+# scripts/init_sdlc_lanes.ps1, scripts/init_project_repo.{ps1,sh}, repositori
+# GitHub, deskripsi About, dan hash SHA256 selalu sinkron 100% secara non-destruktif.
 # ==============================================================================
 
 param(
     [string]$Version = "v17.0",
-    [string]$ReleaseTitle = "Zero-Admin-Friction, PiGO Sentinel, PiGO Anywhere & Repo Hygiene",
+    [string]$ReleaseTitle = "Pure Plugin Repo, Auto-Private Repo, Sentinel Contract Sync & GitHub Hygiene",
     [string]$TemplateDir = "D:\Data_web\spmi_pemetaan_app\_project_template",
     [string]$ZipDir = "D:\AI-Work-Teams\antigravity"
 )
@@ -24,6 +25,7 @@ $globalRules  = Join-Path $globalRoot "rules"
 $globalSkills = Join-Path $globalRoot "skills"
 $zipFileName  = "model_kerja_${Version}_zero_friction_sentinel.zip"
 $zipPath      = Join-Path $ZipDir $zipFileName
+$updatedUtc   = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
 
 # 1. Sinkronkan Skills & Template Internal
 Copy-Item (Join-Path $TemplateDir "AGENTS.md") -Destination (Join-Path $TemplateDir ".agents\AGENTS.md") -Force
@@ -78,12 +80,15 @@ foreach ($name in $projectNames) {
                 Copy-Item $docFile.FullName -Destination $targetDoc
             }
         }
-        # Salin scripts/init_sdlc_lanes.ps1 hanya jika belum ada
+        # Salin scripts/* hanya jika belum ada
         $pScripts = Join-Path $p "scripts"
         if (-not (Test-Path $pScripts)) { New-Item -ItemType Directory -Path $pScripts -Force | Out-Null }
-        $targetSpawner = Join-Path $pScripts "init_sdlc_lanes.ps1"
-        if (-not (Test-Path $targetSpawner)) {
-            Copy-Item (Join-Path $TemplateDir "scripts\init_sdlc_lanes.ps1") -Destination $targetSpawner
+        foreach ($scName in @("init_sdlc_lanes.ps1", "init_project_repo.ps1", "init_project_repo.sh")) {
+            $srcSc = Join-Path $TemplateDir "scripts\$scName"
+            $dstSc = Join-Path $pScripts $scName
+            if ((Test-Path $srcSc) -and (-not (Test-Path $dstSc))) {
+                Copy-Item $srcSc -Destination $dstSc
+            }
         }
         Write-Host "    [OK] Proyek tersinkronisasi: $p" -ForegroundColor Gray
     }
@@ -106,13 +111,24 @@ try {
     Copy-Item (Join-Path $TemplateDir "docs\*.md") -Destination (Join-Path $baseDir "docs\") -Force
 
     if (-not (Test-Path (Join-Path $baseDir "scripts"))) { New-Item -ItemType Directory -Path (Join-Path $baseDir "scripts") -Force | Out-Null }
-    Copy-Item (Join-Path $TemplateDir "scripts\init_sdlc_lanes.ps1") -Destination (Join-Path $baseDir "scripts\init_sdlc_lanes.ps1") -Force
+    foreach ($scName in @("init_sdlc_lanes.ps1", "init_project_repo.ps1", "init_project_repo.sh")) {
+        Copy-Item (Join-Path $TemplateDir "scripts\$scName") -Destination (Join-Path $baseDir "scripts\$scName") -Force
+    }
 
-    if (-not (Test-Path (Join-Path $baseDir "rules"))) { New-Item -ItemType Directory -Path (Join-Path $baseDir "rules") -Force | Out-Null }
-    # rules/AGENTS.md: plain markdown tanpa YAML frontmatter untuk mode Antigravity Plugin
-    Copy-Item (Join-Path $TemplateDir "AGENTS.md") -Destination (Join-Path $baseDir "rules\AGENTS.md") -Force
-    Copy-Item (Join-Path $globalRules "global-compliance-checker.md") -Destination (Join-Path $baseDir "rules\pigo-global.md") -Force
-    Copy-Item (Join-Path $globalRules "pico.md") -Destination (Join-Path $baseDir "rules\pico.md") -Force
+    # Pure Antigravity Plugin: folder rules/ HANYA memuat AGENTS.md (plain markdown, bebas frontmatter)
+    $repoRulesDir = Join-Path $baseDir "rules"
+    if (-not (Test-Path $repoRulesDir)) { New-Item -ItemType Directory -Path $repoRulesDir -Force | Out-Null }
+    Copy-Item (Join-Path $TemplateDir "AGENTS.md") -Destination (Join-Path $repoRulesDir "AGENTS.md") -Force
+    foreach ($legacyRule in @("pigo-global.md", "pico.md")) {
+        $lrPath = Join-Path $repoRulesDir $legacyRule
+        if (Test-Path $lrPath) { Remove-Item $lrPath -Force }
+    }
+
+    # Berkas standalone ber-frontmatter disimpan rapi di standalone/rules/
+    $standaloneRulesDir = Join-Path $baseDir "standalone\rules"
+    if (-not (Test-Path $standaloneRulesDir)) { New-Item -ItemType Directory -Path $standaloneRulesDir -Force | Out-Null }
+    Copy-Item (Join-Path $globalRules "global-compliance-checker.md") -Destination (Join-Path $standaloneRulesDir "pigo-global.md") -Force
+    Copy-Item (Join-Path $globalRules "pico.md") -Destination (Join-Path $standaloneRulesDir "pico.md") -Force
 
     foreach ($sk in @("pico", "pigo-shortcuts")) {
         $repoSk = Join-Path $baseDir "skills\$sk"
@@ -120,21 +136,37 @@ try {
         Copy-Item (Join-Path $globalSkills $sk) -Destination $repoSk -Recurse -Force
     }
 
-    # Perbarui SHA256 v17.0 di README.md (baik placeholder maupun hash lama)
-    $readmePath = Join-Path $baseDir "README.md"
-    $readme = Get-Content $readmePath -Raw -Encoding UTF8
-    if ($readme -match '\{\{V17_0_SHA256\}\}') {
-        $readme = $readme -replace '\{\{V17_0_SHA256\}\}', $sha256
-    } else {
-        $readme = $readme -replace '(\|\s*\*\*v17\.0\*\*\s*\|\s*`model_kerja_v17\.0_zero_friction_sentinel\.zip`\s*\|\s*`)[A-F0-9]+(`)', ('${1}' + $sha256 + '${2}')
+    # Perbarui SHA256 v17.0 di README.md & releases/README.md
+    foreach ($mdRel in @("README.md", "releases\README.md")) {
+        $mdPath = Join-Path $baseDir $mdRel
+        if (Test-Path $mdPath) {
+            $md = Get-Content $mdPath -Raw -Encoding UTF8
+            if ($md -match '\{\{V17_0_SHA256\}\}') {
+                $md = $md -replace '\{\{V17_0_SHA256\}\}', $sha256
+            } else {
+                $md = $md -replace '(\|\s*\*\*v17\.0\*\*\s*\|\s*`model_kerja_v17\.0_zero_friction_sentinel\.zip`\s*\|\s*`)[A-F0-9]+(`)', ('${1}' + $sha256 + '${2}')
+            }
+            [System.IO.File]::WriteAllText($mdPath, $md, (New-Object System.Text.UTF8Encoding($false)))
+        }
     }
-    [System.IO.File]::WriteAllText($readmePath, $readme, (New-Object System.Text.UTF8Encoding($false)))
+
+    # Perbarui sentinel-contract.json (release_sha256 & updated_at)
+    $contractPath = Join-Path $baseDir "sentinel-contract.json"
+    if (Test-Path $contractPath) {
+        $contractRaw = Get-Content $contractPath -Raw -Encoding UTF8
+        $contract = $contractRaw | ConvertFrom-Json
+        $contract.framework_version = $Version
+        $contract.release_sha256 = $sha256
+        $contract.updated_at = $updatedUtc
+        $contractJson = $contract | ConvertTo-Json -Depth 6
+        [System.IO.File]::WriteAllText($contractPath, $contractJson + "`n", (New-Object System.Text.UTF8Encoding($false)))
+    }
 
     git add -A
     git commit -m "feat($Version): release PiGO Framework $Version — $ReleaseTitle (SHA256: $sha256)"
     git push origin main
 
-    $desc = "PiGO Framework $Version Enterprise (Eff: 2 Jan 2027) — Zero-Admin-Friction, PiGO Sentinel (irfan.palalloi.web.id), PiGO Anywhere (Win/Mac/Linux/Android), Multi-Lane SDLC, AGY CLI 1.6.7, PICO v4.3 & PRF 11-Review"
+    $desc = "PiGO Framework $Version Enterprise (Eff: 2 Jan 2027) — Pure Plugin, Auto-Private Repo, PiGO Sentinel Contract (irfan.palalloi.web.id), PiGO Anywhere, Zero-Admin-Friction & PICO v4.3"
     gh repo edit ipalalloi/model-kerja-ai --description "$desc"
 } finally {
     Pop-Location

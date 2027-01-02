@@ -1,0 +1,55 @@
+{
+    "schema_version":  "1.0",
+    "framework_version":  "v17.0",
+    "effective_date":  "2027-01-02",
+    "release_sha256":  "FE693D04D120F367E91CCA7C821CFF8E50C7A3CDF235E04FB8625B58B21C2F17",
+    "updated_at":  "2027-01-02T07.25.41Z",
+    "repository":  "https://github.com/ipalalloi/model-kerja-ai",
+    "installers":  {
+                       "plugin_cmd":  "agy plugin install https://github.com/ipalalloi/model-kerja-ai",
+                       "windows_ps1":  "irm https://raw.githubusercontent.com/ipalalloi/model-kerja-ai/main/install.ps1 | iex",
+                       "unix_sh":  "curl -fsSL https://raw.githubusercontent.com/ipalalloi/model-kerja-ai/main/install.sh | bash"
+                   },
+    "sentinel":  {
+                     "hub_domain":  "irfan.palalloi.web.id",
+                     "signing_algorithm":  "Ed25519",
+                     "lease_ttl_hours_default":  48,
+                     "grace_period_hours_default":  48,
+                     "agent_token_header":  "X-PiGO-Agent-Token",
+                     "agent_token_ttl_minutes_min":  15,
+                     "agent_token_ttl_minutes_max":  60,
+                     "agent_token_allowed_scopes":  [
+                                                        "health",
+                                                        "uat_read",
+                                                        "diagnostics"
+                                                    ],
+                     "zero_blueprint_excluded_paths":  [
+                                                           ".git/",
+                                                           ".agents/",
+                                                           ".github/",
+                                                           "claude/",
+                                                           "docs/",
+                                                           "scripts/",
+                                                           "tests/",
+                                                           "deploy/",
+                                                           "backups/",
+                                                           "AGENTS.md",
+                                                           "CLAUDE.md",
+                                                           "DESIGN.md",
+                                                           "README.md",
+                                                           "RELEASE_MANIFEST.md",
+                                                           "*.map",
+                                                           "*.tar.gz",
+                                                           "*.tgz",
+                                                           "phpunit.xml",
+                                                           "playwright.config.*",
+                                                           "tsconfig.json"
+                                                       ],
+                     "private_portal_headers":  {
+                                                    "X-Robots-Tag":  "noindex, nofollow, noai, noimageai",
+                                                    "X-Content-Type-Options":  "nosniff",
+                                                    "X-Frame-Options":  "SAMEORIGIN",
+                                                    "Referrer-Policy":  "strict-origin-when-cross-origin"
+                                                }
+                 }
+}

@@ -4,6 +4,13 @@ Panduan rujukan *on-demand* untuk menjalankan proyek pengembangan perangkat luna
 
 ---
 
+## 0. Auto-Private GitHub Repo Wajib (`pigo new-project`)
+Sebelum membuat lane atau menulis kode proyek baru, pastikan proyek **tidak tertinggal lokal tanpa Git**:
+- Jalankan **`pigo new-project <nama> [lean|full]`** (`scripts/init_project_repo.ps1` di Windows atau `scripts/init_project_repo.sh` di macOS/Linux/WSL).
+- Skrip otomatis memastikan `.gitignore` aman, memeriksa nol berkas `.env` ter-stage (*fail-closed Secret Guard*), menjalankan `git init -b main`, membuat repo GitHub berstatus **`--private`** via `gh repo create` (idempotent + tautan 1-klik fallback `?visibility=private`), lalu menyiapkan lane `lean`/`full`.
+
+---
+
 ## 1. Prinsip Emas: Chat = Jalur Kerja (*Lane*), Repo = Sumber Kebenaran (*SSOT*)
 - **Riwayat chat bukan penyimpanan resmi.** Percakapan sengaja dipisah per area agar konteks tetap ramping, murah token, dan bebas halusinasi.
 - **Sumber kebenaran tunggal (*Single Source of Truth*):** seluruh keputusan, spesifikasi, diagram, status, dan bukti uji disimpan di repositori (`claude/STATUS.md`, `.agents/task.md`, `DESIGN.md`, dan folder `docs/`).

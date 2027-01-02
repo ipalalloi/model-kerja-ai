@@ -1,8 +1,8 @@
 ---
 name: pigo-shortcuts
 description: >-
-  Mendeteksi dan mengeksekusi pintasan instruksi singkat PiGO v17.0 (pigo init-lanes, pigo spec, pigo sentinel, pigo run, pigo fix, pigo ui, pigo android, pigo test, pigo audit, pigo riset, pigo kajian, pigo preflight, pigo deploy, pigo sync, pigo pack).
-  Aktifkan skill ini ketika pengguna mengetik kata kunci singkat seperti "pigo", "pigo init-lanes", "pigo spec", "pigo sentinel", "pigo run", "pigo fix", "pigo ui", "pigo android", "pigo test", "pigo audit", "pigo riset", "pigo kajian", "pigo preflight", "pigo deploy", "pigo sync", "pigo pack", "lanjutkan", atau perintah semi-otonom lainnya.
+  Mendeteksi dan mengeksekusi pintasan instruksi singkat PiGO v17.0 (pigo new-project, pigo init-lanes, pigo spec, pigo sentinel, pigo run, pigo fix, pigo ui, pigo android, pigo test, pigo audit, pigo riset, pigo kajian, pigo preflight, pigo deploy, pigo sync, pigo pack).
+  Aktifkan skill ini ketika pengguna mengetik kata kunci singkat seperti "pigo", "pigo new-project", "pigo init-lanes", "pigo spec", "pigo sentinel", "pigo run", "pigo fix", "pigo ui", "pigo android", "pigo test", "pigo audit", "pigo riset", "pigo kajian", "pigo preflight", "pigo deploy", "pigo sync", "pigo pack", "lanjutkan", atau perintah semi-otonom lainnya.
 ---
 
 # PiGO Shortcuts & Multi-Lane SDLC Command Engine (v17.0)
@@ -17,6 +17,13 @@ description: >-
 ---
 
 ## ⚡ Daftar Pintasan Cepat & Orkestrasi Agen Otomatis
+
+### 0. `pigo new-project <nama> [lean|full]` *(BARU v17.0 — Auto-Private GitHub Repo)*
+* **Agen Pelaksana**: Executor `Helium` menjalankan `scripts/init_project_repo.ps1` (Windows) atau `scripts/init_project_repo.sh` (macOS/Linux/WSL).
+* **Tindakan Otonom**:
+  1. Sanitasi slug `<nama>`, pastikan `.gitignore` memblokir `.env`, `.env.*`, `*.key`, `*.pem`, `backups/`, `uploads/`, `dist_upload_*.zip`.
+  2. Jalankan *Pre-Push Secret Guard* (gagalkan bila ada `.env` ter-stage), `git init -b main`, lalu otomatis **`gh repo create ipalalloi/<slug> --private --source=. --remote=origin --push`** (idempotent; bila `gh` belum login, cetak tautan 1-klik `?visibility=private`).
+  3. Lanjutkan `init_sdlc_lanes.ps1` sesuai mode (`lean`/`full`) dan perbarui `claude/STATUS.md` agar proyek langsung tersinkron lintas perangkat sejak hari pertama.
 
 ### 1. `pigo init-lanes [full|lean]`
 * **Agen Pelaksana**: Executor `Helium` menjalankan `scripts/init_sdlc_lanes.ps1`.

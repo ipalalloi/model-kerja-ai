@@ -123,8 +123,12 @@ if [ "$MODE" = "standalone" ]; then
     if [ -d "$PLUGIN_DIR" ]; then
         echo "[PERINGATAN] Terdeteksi plugin '$PLUGIN_DIR'. Hindari double-loading: pilih salah satu mode (standalone ATAU plugin)." >&2
     fi
-    copy_file_safe "${SOURCE_ROOT}/rules/pigo-global.md" "${RULES_DIR}/global-compliance-checker.md"
-    copy_file_safe "${SOURCE_ROOT}/rules/pico.md" "${RULES_DIR}/pico.md"
+    GLOBAL_RULE_SRC="${SOURCE_ROOT}/standalone/rules/pigo-global.md"
+    [ -f "$GLOBAL_RULE_SRC" ] || GLOBAL_RULE_SRC="${SOURCE_ROOT}/rules/pigo-global.md"
+    PICO_RULE_SRC="${SOURCE_ROOT}/standalone/rules/pico.md"
+    [ -f "$PICO_RULE_SRC" ] || PICO_RULE_SRC="${SOURCE_ROOT}/rules/pico.md"
+    copy_file_safe "$GLOBAL_RULE_SRC" "${RULES_DIR}/global-compliance-checker.md"
+    copy_file_safe "$PICO_RULE_SRC" "${RULES_DIR}/pico.md"
     for sk in pico pigo-shortcuts; do
         copy_dir_clean "${SOURCE_ROOT}/skills/${sk}" "${SKILLS_DIR}/${sk}"
     done

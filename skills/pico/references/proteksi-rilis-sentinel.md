@@ -102,3 +102,9 @@ Harus dinilai secara jujur sejak tahap rancangan:
 - [ ] Public Key Ed25519 terpisah dari Private Key (Private Key hanya di `irfan.palalloi.web.id`); cache lokal TTL 24–72 jam + *grace period* 48 jam.
 - [ ] Bypass lokal terkunci ganda (`APP_ENV=local` **AND** host loopback `127.0.0.1`/`localhost`).
 - [ ] Seluruh penggunaan `X-PiGO-Agent-Token` tercatat di `audit_logs` tanpa menyimpan nilai token mentah di log.
+
+---
+
+## 6. Auto-Sync Model Kerja & Starter Proyek Sentinel (`irfan.palalloi.web.id`)
+- **Kontrak *machine-readable* (`sentinel-contract.json`):** diperbarui otomatis oleh `sync_framework.ps1` di root [`ipalalloi/model-kerja-ai`](https://github.com/ipalalloi/model-kerja-ai) setiap rilis/sync (`framework_version`, `release_sha256`, `updated_at`, URL installer, TTL token, header wajib, & daftar *Zero-Blueprint*). Proyek Sentinel menarik berkas ini ke cache privat lokal sehingga tetap mutakhir tanpa deploy ulang kode.
+- **Instruksi pembuka proyek baru Sentinel:** lihat **`docs/SENTINEL_PROJECT_STARTER.md`** di repo `model-kerja-ai` (memuat prompt siap-tempel `pigo new-project pigo-sentinel-hub lean` + workflow `.github/workflows/sync-pigo.yml`).

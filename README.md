@@ -38,6 +38,14 @@ PiGO Framework v17.0 adalah konstitusi model kerja AI generasi awal-2027 yang ce
 Model kerja ini bebas ketergantungan path mesin lokal (`plugin.json` + installer 1-perintah + *Personal Cloud Skills*).
 
 ### 1. Pasang / Perbarui di Komputer Baru (Windows, macOS, Linux, WSL)
+
+**Cara Utama — Antigravity Plugin Resmi (1 Perintah, Bebas *Double-Loading*):**
+```bash
+agy plugin install https://github.com/ipalalloi/model-kerja-ai
+```
+*(Folder `rules/` di repositori ini murni hanya memuat `rules/AGENTS.md` sehingga langsung kompatibel 100% sebagai plugin Antigravity.)*
+
+**Alternatif Tanpa CLI `agy` (Skrip Installer Lintas-OS):**
 ```powershell
 # Windows PowerShell (mode standalone — default)
 irm https://raw.githubusercontent.com/ipalalloi/model-kerja-ai/main/install.ps1 | iex
@@ -112,9 +120,10 @@ flowchart LR
 
 | Perintah | Deskripsi Tindakan Otonom Agen |
 |---|---|
+| `pigo new-project <nama> [lean\|full]` | Otomatis buat repo GitHub **`private`** (`scripts/init_project_repo.ps1`/`.sh` + `.gitignore` + *Secret Guard*) & lane SDLC |
 | `pigo init-lanes [full\|lean]` | Buat ruang chat lane idempotent via `scripts/init_sdlc_lanes.ps1` (`ConversationService` lokal + fallback kartu) |
 | `pigo spec [topik]` | Susun `docs/01_RANCANGAN_ADR.md`, `02_PRD_SRS.md` (`REQ-xxx`), & `03_DIAGRAMS.md` (Mermaid) sebelum coding MVP |
-| `pigo sentinel [audit\|spec]` | Audit *Zero-Blueprint Leakage*, anti-bot/AI-crawler, & susun kontrak *Signed License Lease* / *Agent Pass Token* (`irfan.palalloi.web.id`) |
+| `pigo sentinel [audit\|spec]` | Audit *Zero-Blueprint Leakage*, anti-bot/AI-crawler, & susun kontrak *Signed License Lease* / *Agent Pass Token* (`irfan.palalloi.web.id`). Starter proyek baru & auto-sync: [`docs/SENTINEL_PROJECT_STARTER.md`](docs/SENTINEL_PROJECT_STARTER.md) · [`sentinel-contract.json`](sentinel-contract.json) |
 | `pigo run [tugas]` | Eksekusi tuntas *Zero-Admin-Friction* (baca `claude/STATUS.md`, `DESIGN.md`, `docs/`; *Planner → Helium*) |
 | `pigo ui [halaman]` | Bangun/poles antarmuka berstandar `DESIGN.md` & 10 aturan deterministik *Anti-UI-Slop* + verifikasi visual |
 | `pigo android [tugas]` | Buat/uji aplikasi Android via `android-cli`, render `@Preview` Compose, & inspeksi layar Device Hub |
@@ -144,7 +153,7 @@ flowchart LR
 
 | Rilis | Berkas Arsip | Hash SHA256 |
 |---|---|---|
-| **v17.0** | `model_kerja_v17.0_zero_friction_sentinel.zip` | `D9A37CBCB44824727DB2F0B89C3B4A84DF09419D60C28AC83AA14F2ABB953D61` |
+| **v17.0** | `model_kerja_v17.0_zero_friction_sentinel.zip` | `FE693D04D120F367E91CCA7C821CFF8E50C7A3CDF235E04FB8625B58B21C2F17` |
 | v16.0 | `model_kerja_v16.0_multilane_sdlc.zip` | `446B12A6A60BD1A2A6880D159D7D41B15981CC4B9C3A3256922F61597D457F30` |
 | v15.0 | `model_kerja_v15.0_helium_android_designmd.zip` | `A73C8BC3E146830277B72EE4AD8F4058A1F1B421425BA3D5B249951C6EF7F0E3` |
 | v14.2 | `model_kerja_v14.2_gemini4_trio_pico43.zip` | `C2FA9C5958BDFBBF058076E37C33E55A1AE58AA2E4AA8E9E82BD0ECC16FF3AFC` |

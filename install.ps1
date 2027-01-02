@@ -84,8 +84,12 @@ try {
         if (Test-Path $pluginDir) {
             Write-Host "[PERINGATAN] Terdeteksi plugin '$pluginDir'. Hindari double-loading: pilih salah satu mode (standalone ATAU plugin)." -ForegroundColor Yellow
         }
-        Copy-FileSafe -Source (Join-Path $sourceRoot "rules\pigo-global.md") -Destination (Join-Path $rulesDir "global-compliance-checker.md") -Preview:$DryRun
-        Copy-FileSafe -Source (Join-Path $sourceRoot "rules\pico.md") -Destination (Join-Path $rulesDir "pico.md") -Preview:$DryRun
+        $globalRuleSrc = Join-Path $sourceRoot "standalone\rules\pigo-global.md"
+        if (-not (Test-Path $globalRuleSrc)) { $globalRuleSrc = Join-Path $sourceRoot "rules\pigo-global.md" }
+        $picoRuleSrc = Join-Path $sourceRoot "standalone\rules\pico.md"
+        if (-not (Test-Path $picoRuleSrc)) { $picoRuleSrc = Join-Path $sourceRoot "rules\pico.md" }
+        Copy-FileSafe -Source $globalRuleSrc -Destination (Join-Path $rulesDir "global-compliance-checker.md") -Preview:$DryRun
+        Copy-FileSafe -Source $picoRuleSrc -Destination (Join-Path $rulesDir "pico.md") -Preview:$DryRun
         foreach ($sk in @("pico", "pigo-shortcuts")) {
             Copy-DirectoryClean -Source (Join-Path $sourceRoot "skills\$sk") -Destination (Join-Path $skillsDir $sk) -Preview:$DryRun
         }
