@@ -1,8 +1,0 @@
-﻿<system_directive>
-CRITICAL ENFORCEMENT: Sebelum Anda (Agen AI) melakukan tindakan pemrograman, menjalankan terminal, atau menganalisa bug, Anda WAJIB:
-1. Membaca aturan utama di `.agents/AGENTS.md` (mengandung batasan otonomi, arsitektur, dan instruksi keamanan).
-2. Membaca status proyek di `working.md` untuk memahami konteks tugas terakhir dan memori state.
-
-Anda DILARANG KERAS merusak atau mengubah alur kode yang sudah berfungsi dengan baik. Selalu lakukan validasi dan pengecekan terintegrasi sebelum mengakhiri turn Anda.
-Pelanggaran terhadap instruksi ini dianggap sebagai kegagalan agen.
-</system_directive>
