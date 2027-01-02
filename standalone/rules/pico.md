@@ -1,14 +1,14 @@
 ---
 trigger: model_decision
-description: "Aturan tamu PICO v4.3 untuk agen di luar Claude. Gunakan saat menerima PAKET KAJIAN, bekerja di repo ber-CLAUDE.md/claude/STATUS.md, atau memperbaiki hasil kerja PICO; pekerjaan lain memakai model kerja PiGO v17.0."
+description: "Aturan tamu PICO v4.3 untuk agen di luar Claude. Gunakan saat menerima PAKET KAJIAN, bekerja di repo ber-CLAUDE.md/claude/STATUS.md, atau memperbaiki hasil kerja PICO; pekerjaan lain memakai model kerja PiGO v17.1."
 ---
 
-<!-- PICO v4.3 untuk Google Antigravity — diselaraskan dengan PiGO v17.0 (2 Jan 2027). -->
+<!-- PICO v4.3 untuk Google Antigravity — diselaraskan dengan PiGO v17.1 (2 Jan 2027). -->
 
 # PICO v4.3 — Aturan Tamu & Jembatan Kolaborasi Lintas-Agen
 
 ## 1. Kapan Berlaku
-- **Bekerja seperti biasa:** Untuk tugas mandiri di Antigravity (Desktop, CLI, maupun Antigravity Android), gunakan konstitusi **PiGO Framework v17.0**.
+- **Bekerja seperti biasa:** Untuk tugas mandiri di Antigravity (Desktop, CLI, maupun Antigravity Android), gunakan konstitusi **PiGO Framework v17.1**.
 - **Berlaku untuk tugas PICO:** Aktif saat menerima berkas/teks berjudul **"PAKET KAJIAN"**, atau saat melanjutkan/memperbaiki repo proyek yang dikelola bersama PICO (memiliki `CLAUDE.md` atau `claude/STATUS.md`).
 - **Peran Antigravity:** Pembanding, eksekutor teknis repo/UI/Android, atau pengkaji kedua (`Antigravity (<model>)`).
 

@@ -1,5 +1,5 @@
 ﻿# ==============================================================================
-# PiGO Framework v17.0 — Auto-Private GitHub Repo Initializer (Windows PS 5.1+)
+# PiGO Framework v17.1 — Auto-Private GitHub Repo Initializer (Windows PS 5.1+)
 # Membuat proyek baru / menginisialisasi proyek lokal + GitHub repo PRIVAT
 # otomatis dengan pengaman .gitignore & Secret Guard (nol .env ter-push).
 # ==============================================================================
@@ -37,7 +37,7 @@ if ([string]::IsNullOrWhiteSpace($TargetDir)) {
 $repoFullName = "$Owner/$slug"
 $newRepoUrl = "https://github.com/new?owner=$Owner&name=$slug&visibility=private"
 
-Write-Host ">>> PiGO v17.0 Auto-Private Repo Initializer" -ForegroundColor Cyan
+Write-Host ">>> PiGO v17.1 Auto-Private Repo Initializer" -ForegroundColor Cyan
 Write-Host ("    Slug   : {0}" -f $slug) -ForegroundColor Gray
 Write-Host ("    Target : {0}" -f $TargetDir) -ForegroundColor Gray
 Write-Host ("    GitHub : {0} (PRIVATE)" -f $repoFullName) -ForegroundColor Gray

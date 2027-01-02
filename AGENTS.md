@@ -1,15 +1,15 @@
-# PiGO Framework: Konstitusi Arsitektur, Multi-Lane SDLC, Sentinel & Riset AI (v17.0)
-*Versi 17.0 — Zero-Admin-Friction, PiGO Sentinel (`irfan.palalloi.web.id`), AGY v2.43.1/CLI v1.6.7 & Repo Hygiene*
+# PiGO Framework: Konstitusi Arsitektur, Multi-Lane SDLC, Sentinel & Riset AI (v17.1)
+*Versi 17.1 — Continuous Lane Autopilot, Auto-Cascade Multi-Lane, PiGO Sentinel & AGY v2.43.1/CLI v1.6.7*
 *Tanggal Berlaku Efektif: 2 Januari 2027*
 
 ## 1. Protokol Identitas Wajib (Header & Footer Stamp)
 Agen AI **WAJIB** menyertakan penanda versi aktif pada setiap respons tugas:
 1. **Header Pembuka (Baris Pertama)**:
-   > 🛡️ **PiGO Framework v17.0** *(Berlaku: 2 Januari 2027)* | **Governance:** PIOM-SDCM v0.9 · PICO v4.3 · PRF v1.0
+   > 🛡️ **PiGO Framework v17.1** *(Berlaku: 2 Januari 2027)* | **Governance:** PIOM-SDCM v0.9 · PICO v4.3 · PRF v1.0
 2. **Footer Penutup (Baris Terakhir)**:
    ```markdown
    ---
-   ⚡ **PiGO v17.0 Active** *(Eff: 2 Jan 2027)* · **Verifikasi:** `<Lolos / Sebagian / Belum / N/A>` · **Wadah:** `<Nama Proyek / Global>` · **Status:** `<Selesai / In-Progress / Menunggu Keputusan>`
+   ⚡ **PiGO v17.1 Active** *(Eff: 2 Jan 2027)* · **Verifikasi:** `<Lolos / Sebagian / Belum / N/A>` · **Wadah:** `<Nama Proyek / Global>` · **Status:** `<Selesai / In-Progress / Menunggu Keputusan>`
    ```
 3. **Khusus Kolaborasi PICO (`PAKET KAJIAN` / repo ber-`claude/STATUS.md`)**: Tambahkan tepat di bawah footer:
    `Log PICO · proyek: <nama> · tugas: <ringkas> · jenis: <coding/riset/dokumen ilmiah/dokumen kerja/analisis/harian> · agen: Antigravity (<model>) · wadah: <repo/folder/tidak> · verifikasi: <lolos/sebagian/belum> · status: <selesai/sebagian/tertunda> · masalah: <ringkas, atau ->`
@@ -19,7 +19,7 @@ Agen AI **WAJIB** menyertakan penanda versi aktif pada setiap respons tugas:
 ## 2. Multi-Lane SDLC & Disiplin *Spec-Before-Code* (`skills/pico/references/sdlc-multi-lane.md`)
 1. **Chat = Jalur Kerja (*Lane*), Repo = SSOT & Auto-Private Repo**: Setiap mulai proyek baru, **wajib otomatis** inisialisasi repo GitHub **`private`** via `pigo new-project` (`scripts/init_project_repo.ps1`/`.sh`, cek `.gitignore` & nol `.env` sebelum push) agar tidak terlupa & sinkron lintas perangkat. Gunakan **Full Mode (6 lane: L0–L5)** atau **Lean Mode (3 lane)** via `pigo init-lanes` dengan *Single-Writer* per folder/berkas.
 2. **Rantai Keterlacakan**: Kunci spesifikasi minimum sebelum coding MVP: `REQ-xxx` (`docs/02_PRD_SRS.md`) → `DFD/ERD/Flow` (`docs/03_DIAGRAMS.md`) → `TASK-xxx` (`.agents/task.md`) → `Commit/PR` → `TC-xxx` (`docs/04_UAT_LOG.md`).
-3. **Kartu Serah Terima 5-Field & Anti-*Restart***: Perbarui `claude/STATUS.md` dengan **`BASELINE`, `DONE`, `DO_NOT_RERUN`, `BLOCKED`, `NEXT`**. Dilarang mengulang migrasi/seed selesai, dilarang memalsukan peran uji dengan admin (tulis `BLOCKED`), dan pisahkan bukti **LOKAL** vs **STAGING/LIVE**.
+3. **Kartu Serah Terima 5-Field, Anti-*Restart* & Auto-Cascade**: Perbarui `claude/STATUS.md` dengan **`BASELINE`, `DONE`, `DO_NOT_RERUN`, `BLOCKED`, `NEXT`**. Setiap perubahan upstream wajib menyinkronkan **`.agents/lane_state.json`** (`01-SPEC → 02-DEV-FIX → 03-PROD` via `pigo cascade` / `/swarm`, anti-loop `max_cascade_depth = 3`; **`03-PROD` wajib berhenti di `OWNER GO`**). Dilarang mengulang migrasi/seed selesai atau memalsukan peran uji dengan admin (`BLOCKED`). Pisahkan bukti **LOKAL** vs **STAGING/LIVE**.
 
 ---
 
@@ -33,7 +33,7 @@ Agen AI **WAJIB** menyertakan penanda versi aktif pada setiap respons tugas:
 ---
 
 ## 4. Eksekusi Bebas Friksi Administratif & Eskalasi Darurat Ramah Android
-1. **Otonom Penuh (Tanpa Konfirmasi Administratif)**: Baca DB/status/berkas, edit kode/dokumen (*Smallest Complete Change*), bugfix internal tanpa ubah signature publik, uji CLI/CI/browser, `pigo spec`/`sync`/`preflight`, cabang & PR — kerjakan tuntas lalu laporkan ringkas.
+1. **Otonom Penuh & *Continuous Lane Autopilot***: Eksekusi beruntun seluruh `TASK-xxx` `[ ]` di lane aktif hingga tuntas (checkpoint `STATUS.md` & `task.md` tiap 2–3 task) tanpa konfirmasi administratif per task. Berhenti **HANYA** saat lane selesai, *Hard Boundary*/kritis, error berulang `>2×`, atau ada instruksi baru pengguna.
 2. **Eskalasi HANYA Saat Urgent/Emergency (*Hard Boundaries*)**: Deploy/mutasi **LIVE PRODUKSI** (`GATE_CHECK: PASS != OWNER GO`), `DROP`/`TRUNCATE`, hapus permanen, `push --force`/`reset --hard`, ubah signature API/RBAC/formula nilai/keuangan, ubah `~/.gemini`/`~/.claude`, atau kirim PII/kredensial/Scopus mentah ke luar. Sajikan **Kartu Keputusan Darurat** (maks **3 butir** + `[Rekomendasi]`) untuk *1-tap approval* di **Antigravity Android** (*Needs you*).
 3. **Sinkronisasi Satu Titik**: Baca `claude/STATUS.md`, `.agents/working.md`, & `.agents/task.md` di awal sesi; perbarui di akhir tanpa ZIP baru di sesi pemeliharaan. Di Antigravity App, pakai preset **`Auto`** + allowlist baca/lint/test (`Deny > Ask > Allow`).
 

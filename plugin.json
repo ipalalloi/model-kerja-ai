@@ -1,8 +1,8 @@
 {
   "name": "pigo-framework",
   "displayName": "PiGO Framework",
-  "version": "17.0.0",
-  "description": "Konstitusi PiGO Framework v17.0 (Zero-Admin-Friction, PiGO Sentinel, Multi-Lane SDLC, DESIGN.md Anti-Slop, UU PDP, PICO v4.3 & PRF 11-Review) untuk lintas perangkat.",
+  "version": "17.1.0",
+  "description": "Konstitusi PiGO Framework v17.1 (Continuous Lane Autopilot, Auto-Cascade Multi-Lane, PiGO Sentinel, DESIGN.md Anti-Slop, UU PDP, PICO v4.3 & PRF 11-Review) untuk lintas perangkat.",
   "author": {
     "name": "Irfan Palalloi",
     "url": "https://github.com/ipalalloi"
@@ -10,8 +10,8 @@
   "homepage": "https://github.com/ipalalloi/model-kerja-ai",
   "repository": "https://github.com/ipalalloi/model-kerja-ai",
   "suggestedPrompts": [
-    "pigo init-lanes lean — Siapkan ruang kerja Multi-Lane SDLC untuk proyek ini",
-    "pigo spec — Susun rancangan ADR, PRD/SRS, dan diagram Mermaid sebelum coding",
-    "pigo sentinel audit — Audit Zero-Blueprint Leakage dan keamanan rilis produksi"
+    "pigo new-project — Buat proyek baru + repo GitHub privat + lane SDLC otomatis",
+    "pigo run — Jalankan Continuous Lane Autopilot (beruntun seluruh TASK-xxx di lane aktif)",
+    "pigo cascade spec — Sinkronkan perubahan 01-SPEC otomatis ke 02-DEV-FIX"
   ]
 }

@@ -51,6 +51,12 @@ Diadaptasi dari pola lapangan `GEOMARKET-003` & `PAL1-PORTAL-005`:
 3. **Pemisahan Bukti Lokal vs Live:** jangan mencampur hasil pengujian simulasi/mock lokal dengan hasil observasi server/VPS live.
 4. **Rilis Berbasis *Patch-Overlay* (`check → apply → verify → rollback`):** untuk pembaruan server staging/produksi aktif, utamakan paket patch inkremental ber-`SHA256SUMS`, dijalankan sebagai user non-root (`umask 077`), memblokir apply jika checksum target berbeda, dan menyimpan cadangan berkas lama untuk rollback instan.
 
+### 3B. Continuous Lane Autopilot (Zero Stop-Per-Task) *(BARU v17.1)*
+Saat `pigo run` atau `lanjut` dijalankan di dalam satu lane (misal `[SENTINEL] 02-DEV-FIX`):
+- Agen mengeksekusi **seluruh `TASK-xxx` berstatus `[ ]`** milik lane aktif secara beruntun hingga `LANE_COMPLETE` — **tanpa berhenti meminta konfirmasi per task**.
+- Simpan *checkpoint* (`claude/STATUS.md` & `.agents/task.md` + uji relevan) tiap **2–3 task**.
+- **Berhenti HANYA jika:** (a) seluruh task lane selesai, (b) menyentuh *Hard Boundary*/urgent/kritis (`OWNER GO`, `DROP`/`TRUNCATE`, ubah RBAC/signature/keuangan, PII keluar), (c) error berulang `>2×` dengan tanda tangan identik, atau (d) ada instruksi baru dari pengguna.
+
 ---
 
 ## 4. Otomasi Pembuatan Lane via `ConversationService` (`pigo init-lanes`)
@@ -59,6 +65,15 @@ Antigravity desktop menyediakan `ConversationService` lokal (skill bawaan `conve
 2. Memanggil `ListConversations` agar **idempotent** (tidak membuat duplikat lane yang sudah ada).
 3. Membuat chat kosong/tertag untuk mode `full` (6 lane) atau `lean` (3 lane) dengan judul standar `[PROJ] 00-HUB`, `[PROJ] 01-RANCANGAN`, dst., dan tag `["pigo-sdlc", "<slug-proyek>"]`.
 4. Bila dijalankan di luar Antigravity desktop (misal sandbox memblokir loopback atau lewat web/mobile), skrip menampilkan **daftar kartu pembuka chat** siap salin tanpa gagal diam-diam.
+
+### 4B. Auto-Cascade Sinkronisasi Lintas Lane (`01-SPEC → 02-DEV-FIX → 03-PROD`) *(BARU v17.1)*
+Karena Antigravity `ConversationService` belum menyediakan *SendMessage* ke chat lama, sinkronisasi otomatis antar lane ditangani oleh **3 mode resmi** berbasis SSOT **`.agents/lane_state.json`** (`spec_rev`, `dev_rev`, `prod_rev`, `dev_synced_spec_rev`, `prod_synced_dev_rev`, `cascade_depth`, `max_cascade_depth = 3`):
+
+1. **Mode 1 — *Auto-Spawn Cascade* (`pigo cascade [spec|dev]` / `scripts/cascade_lane.ps1`/`.sh`):** saat `01-SPEC` atau `02-DEV-FIX` tuntas, skrip menaikkan revisi di `.agents/lane_state.json` dan memanggil `ConversationService/CreateConversation` ber-`prompt` autopilot untuk `[PROJ] 02-DEV-FIX · Sync r<N>` atau `[PROJ] 03-PROD · Sync r<N>`.
+2. **Mode 2 — *Native `/swarm` Shared Board* (Real-Time, 1 Proyek):** bila ingin lane `@spec`, `@dev`, dan `@prod` saling membangunkan langsung di satu papan bersama tanpa membuka chat baru (*idle worker = 0 token*).
+3. **Mode 3 — *Pull-on-Open Auto-Sync* (Chat Lama):** saat chat lane lama dibuka dan diberi `lanjut`/`pigo run`, agen otomatis mengecek `.agents/lane_state.json`; bila `spec_rev > dev_synced_spec_rev` atau `dev_rev > prod_synced_dev_rev`, agen menyinkronkan delta terlebih dahulu sebelum menjalankan seluruh `TASK-xxx` terdampak.
+
+> **Penjaga Keamanan Wajib:** `max_cascade_depth = 3` mencegah *infinite loop* otomatis antar lane, dan **`03-PROD` WAJIB berhenti di Gate `OWNER GO`** (dilarang *auto-deploy* atau mutasi server live tanpa izin eksplisit pemilik).
 
 ---
 

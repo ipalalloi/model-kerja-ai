@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "mode": "lean",
+  "auto_cascade": true,
+  "max_cascade_depth": 3,
+  "spec_rev": 0,
+  "dev_rev": 0,
+  "prod_rev": 0,
+  "dev_synced_spec_rev": 0,
+  "prod_synced_dev_rev": 0,
+  "cascade_depth": 0,
+  "last_event": {
+    "from_lane": "",
+    "target_lane": "",
+    "summary": "",
+    "changed_files": [],
+    "impacted_tasks": [],
+    "updated_at": ""
+  }
+}

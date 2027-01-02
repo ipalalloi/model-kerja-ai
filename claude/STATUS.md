@@ -4,7 +4,7 @@ Diperbarui: YYYY-MM-DD
 
 ## Kondisi
 - Wadah: repo `ipalalloi/<nama-repo>`
-- Tata kelola: PiGO v17.0 · PICO v4.3 · Multi-Lane SDLC (`docs/01–05`) · PiGO Sentinel
+- Tata kelola: PiGO v17.1 · PICO v4.3 · Multi-Lane SDLC (`docs/01–05`, `.agents/lane_state.json`) · PiGO Sentinel
 - Ringkasan status modul, pengujian lokal/CI, dan kesiapan rilis (tanpa kredensial).
 
 ## Kartu Serah Terima 5-Field (*Lane Handoff Card*)

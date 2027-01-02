@@ -1,5 +1,5 @@
 ﻿# ==============================================================================
-# PiGO Framework v17.0 — Multi-Lane SDLC Conversation Spawner (Idempotent)
+# PiGO Framework v17.1 — Multi-Lane SDLC Conversation Spawner (Idempotent)
 # Membuat ruang chat terstruktur di Google Antigravity lewat ConversationService
 # lokal (HTTP+JSON). Aman dijalankan berulang kali (tanpa duplikat lane).
 # ==============================================================================
@@ -53,12 +53,12 @@ function Show-StarterCards {
     foreach ($lane in $lanes) {
         Write-Host ("  - {0}" -f $lane.Title) -ForegroundColor Cyan
         Write-Host ("    Single-Writer : {0}" -f $lane.Owner) -ForegroundColor Gray
-        Write-Host ("    Starter Prompt: pigo sync | Lane {0} ({1}). Baca claude/STATUS.md & .agents/task.md sebelum eksekusi." -f $lane.Key, $lane.Role) -ForegroundColor DarkGray
+        Write-Host ("    Starter Prompt: pigo run | Lane {0} ({1}). Baca .agents/lane_state.json, claude/STATUS.md & .agents/task.md. Jalankan beruntun seluruh TASK-xxx [ ] tanpa berhenti per task (checkpoint tiap 2-3 task)." -f $lane.Key, $lane.Role) -ForegroundColor DarkGray
     }
     Write-Host ""
 }
 
-Write-Host ">>> PiGO v17.0 Multi-Lane SDLC Spawner — Project: [$ProjectTag] | Mode: $Mode | DryRun: $DryRun" -ForegroundColor Cyan
+Write-Host ">>> PiGO v17.1 Multi-Lane SDLC Spawner — Project: [$ProjectTag] | Mode: $Mode | DryRun: $DryRun" -ForegroundColor Cyan
 
 if ($DryRun) {
     Show-StarterCards -Reason "DryRun — tidak memanggil ConversationService"

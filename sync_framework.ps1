@@ -1,14 +1,14 @@
 ﻿# ==============================================================================
-# PiGO Framework Auto-Sync & Release Tool (v17.0+ — Portable Pure-Plugin Edition)
+# PiGO Framework Auto-Sync & Release Tool (v17.1+ — Autopilot & Cascade Edition)
 # Menjamin template lokal, seluruh proyek aktif, Global Rules/Skills, plugin.json,
-# pure rules/AGENTS.md, standalone/rules/, sentinel-contract.json, docs/01-05,
-# scripts/init_sdlc_lanes.ps1, scripts/init_project_repo.{ps1,sh}, repositori
-# GitHub, deskripsi About, dan hash SHA256 selalu sinkron 100% secara non-destruktif.
+# pure rules/AGENTS.md, standalone/rules/, sentinel-contract.json, .agents/lane_state.json,
+# docs/01-05, scripts/{init_sdlc_lanes.ps1,init_project_repo.*,cascade_lane.*},
+# repositori GitHub, deskripsi About, dan hash SHA256 selalu sinkron 100%.
 # ==============================================================================
 
 param(
-    [string]$Version = "v17.0",
-    [string]$ReleaseTitle = "Pure Plugin Repo, Auto-Private Repo, Sentinel Contract Sync & GitHub Hygiene",
+    [string]$Version = "v17.1",
+    [string]$ReleaseTitle = "Continuous Lane Autopilot & Auto-Cascade Multi-Lane SDLC",
     [string]$TemplateDir = "D:\Data_web\spmi_pemetaan_app\_project_template",
     [string]$ZipDir = "D:\AI-Work-Teams\antigravity"
 )
@@ -23,7 +23,7 @@ if ([string]::IsNullOrWhiteSpace($baseDir)) {
 $globalRoot   = Join-Path $env:USERPROFILE ".gemini\config"
 $globalRules  = Join-Path $globalRoot "rules"
 $globalSkills = Join-Path $globalRoot "skills"
-$zipFileName  = "model_kerja_${Version}_zero_friction_sentinel.zip"
+$zipFileName  = "model_kerja_${Version}_autopilot_cascade.zip"
 $zipPath      = Join-Path $ZipDir $zipFileName
 $updatedUtc   = (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd'T'HH':'mm':'ss'Z'", [System.Globalization.CultureInfo]::InvariantCulture)
 
@@ -41,7 +41,7 @@ Compress-Archive -Path (Join-Path $TemplateDir "*") -DestinationPath $zipPath -F
 $sha256 = (Get-FileHash $zipPath -Algorithm SHA256).Hash
 Write-Host ">>> SHA256 Hash: $sha256" -ForegroundColor Green
 
-# 3. Sinkronisasi ke Seluruh Proyek Lokal Aktif (NON-DESTRUKTIF: tidak menimpa claude/STATUS.md, DESIGN.md, docs/, .htaccess, atau build_upload.ps1 yang sudah ada!)
+# 3. Sinkronisasi ke Seluruh Proyek Lokal Aktif (NON-DESTRUKTIF: tidak menimpa claude/STATUS.md, lane_state.json, DESIGN.md, docs/, .htaccess, atau build_upload.ps1 yang sudah ada!)
 $projectsRoot = Split-Path -Parent (Split-Path -Parent $TemplateDir)
 $projectNames = @(
     "spmi_pemetaan_app",
@@ -63,6 +63,10 @@ foreach ($name in $projectNames) {
         Copy-Item (Join-Path $TemplateDir "AGENTS.md") -Destination (Join-Path $p "AGENTS.md") -Force
         if (Test-Path (Join-Path $p ".agents")) {
             Copy-Item (Join-Path $TemplateDir "AGENTS.md") -Destination (Join-Path $p ".agents\AGENTS.md") -Force
+            $pLaneState = Join-Path $p ".agents\lane_state.json"
+            if (-not (Test-Path $pLaneState)) {
+                Copy-Item (Join-Path $TemplateDir ".agents\lane_state.json") -Destination $pLaneState
+            }
         }
         Copy-Item (Join-Path $TemplateDir ".cursorrules") -Destination (Join-Path $p ".cursorrules") -Force
         if (-not (Test-Path (Join-Path $p "DESIGN.md"))) {
@@ -83,7 +87,7 @@ foreach ($name in $projectNames) {
         # Salin scripts/* hanya jika belum ada
         $pScripts = Join-Path $p "scripts"
         if (-not (Test-Path $pScripts)) { New-Item -ItemType Directory -Path $pScripts -Force | Out-Null }
-        foreach ($scName in @("init_sdlc_lanes.ps1", "init_project_repo.ps1", "init_project_repo.sh")) {
+        foreach ($scName in @("init_sdlc_lanes.ps1", "init_project_repo.ps1", "init_project_repo.sh", "cascade_lane.ps1", "cascade_lane.sh")) {
             $srcSc = Join-Path $TemplateDir "scripts\$scName"
             $dstSc = Join-Path $pScripts $scName
             if ((Test-Path $srcSc) -and (-not (Test-Path $dstSc))) {
@@ -104,6 +108,9 @@ try {
     Copy-Item (Join-Path $TemplateDir "nginx.conf.example") -Destination (Join-Path $baseDir "nginx.conf.example") -Force
     Copy-Item (Join-Path $TemplateDir "build_upload.ps1") -Destination (Join-Path $baseDir "build_upload.ps1") -Force
 
+    if (-not (Test-Path (Join-Path $baseDir ".agents"))) { New-Item -ItemType Directory -Path (Join-Path $baseDir ".agents") -Force | Out-Null }
+    Copy-Item (Join-Path $TemplateDir ".agents\lane_state.json") -Destination (Join-Path $baseDir ".agents\lane_state.json") -Force
+
     if (-not (Test-Path (Join-Path $baseDir "claude"))) { New-Item -ItemType Directory -Path (Join-Path $baseDir "claude") -Force | Out-Null }
     Copy-Item (Join-Path $TemplateDir "claude\STATUS.md") -Destination (Join-Path $baseDir "claude\STATUS.md") -Force
 
@@ -111,7 +118,7 @@ try {
     Copy-Item (Join-Path $TemplateDir "docs\*.md") -Destination (Join-Path $baseDir "docs\") -Force
 
     if (-not (Test-Path (Join-Path $baseDir "scripts"))) { New-Item -ItemType Directory -Path (Join-Path $baseDir "scripts") -Force | Out-Null }
-    foreach ($scName in @("init_sdlc_lanes.ps1", "init_project_repo.ps1", "init_project_repo.sh")) {
+    foreach ($scName in @("init_sdlc_lanes.ps1", "init_project_repo.ps1", "init_project_repo.sh", "cascade_lane.ps1", "cascade_lane.sh")) {
         Copy-Item (Join-Path $TemplateDir "scripts\$scName") -Destination (Join-Path $baseDir "scripts\$scName") -Force
     }
 
@@ -136,21 +143,21 @@ try {
         Copy-Item (Join-Path $globalSkills $sk) -Destination $repoSk -Recurse -Force
     }
 
-    # Perbarui SHA256 v17.0 di README.md & releases/README.md
+    # Perbarui SHA256 v17.1 di README.md & releases/README.md
     foreach ($mdRel in @("README.md", "releases\README.md")) {
         $mdPath = Join-Path $baseDir $mdRel
         if (Test-Path $mdPath) {
             $md = Get-Content $mdPath -Raw -Encoding UTF8
-            if ($md -match '\{\{V17_0_SHA256\}\}') {
-                $md = $md -replace '\{\{V17_0_SHA256\}\}', $sha256
+            if ($md -match '\{\{V17_1_SHA256\}\}') {
+                $md = $md -replace '\{\{V17_1_SHA256\}\}', $sha256
             } else {
-                $md = $md -replace '(\|\s*\*\*v17\.0\*\*\s*\|\s*`model_kerja_v17\.0_zero_friction_sentinel\.zip`\s*\|\s*`)[A-F0-9]+(`)', ('${1}' + $sha256 + '${2}')
+                $md = $md -replace '(\|\s*\*\*v17\.1\*\*\s*\|\s*`model_kerja_v17\.1_autopilot_cascade\.zip`\s*\|\s*`)[A-F0-9]+(`)', ('${1}' + $sha256 + '${2}')
             }
             [System.IO.File]::WriteAllText($mdPath, $md, (New-Object System.Text.UTF8Encoding($false)))
         }
     }
 
-    # Perbarui sentinel-contract.json (release_sha256 & updated_at)
+    # Perbarui sentinel-contract.json (framework_version, release_sha256 & updated_at)
     $contractPath = Join-Path $baseDir "sentinel-contract.json"
     if (Test-Path $contractPath) {
         $contractRaw = Get-Content $contractPath -Raw -Encoding UTF8
@@ -166,7 +173,7 @@ try {
     git commit -m "feat($Version): release PiGO Framework $Version — $ReleaseTitle (SHA256: $sha256)"
     git push origin main
 
-    $desc = "PiGO Framework $Version Enterprise (Eff: 2 Jan 2027) — Pure Plugin, Auto-Private Repo, PiGO Sentinel Contract (irfan.palalloi.web.id), PiGO Anywhere, Zero-Admin-Friction & PICO v4.3"
+    $desc = "PiGO Framework $Version Enterprise (Eff: 2 Jan 2027) — Continuous Lane Autopilot, Auto-Cascade Multi-Lane, Pure Plugin, Auto-Private Repo, PiGO Sentinel & PICO v4.3"
     gh repo edit ipalalloi/model-kerja-ai --description "$desc"
 } finally {
     Pop-Location

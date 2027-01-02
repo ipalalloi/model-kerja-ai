@@ -1,8 +1,8 @@
 # PiGO Framework — Zero-Friction, Sentinel Protection, Multi-Lane SDLC & AI Governance
 
-**Palalloi Integrate Gravity Orchestra (v17.0 Enterprise — Berlaku Efektif: 2 Januari 2027)** | *Zero-Admin-Friction* · **PiGO Sentinel** (`irfan.palalloi.web.id`) · Multi-Lane SDLC (`docs/01–05`) · Kuartet Gemini 4 · AGY v2.43.1 / CLI v1.6.7 · `DESIGN.md` Anti-Slop · UU PDP · PICO v4.3 · PRF v1.0
+**Palalloi Integrate Gravity Orchestra (v17.1 Enterprise — Berlaku Efektif: 2 Januari 2027)** | *Continuous Lane Autopilot* · *Auto-Cascade Multi-Lane* · **PiGO Sentinel** (`irfan.palalloi.web.id`) · Kuartet Gemini 4 · AGY v2.43.1 / CLI v1.6.7 · `DESIGN.md` Anti-Slop · UU PDP · PICO v4.3 · PRF v1.0
 
-[![Version](https://img.shields.io/badge/version-17.0%20Enterprise-blue)](https://github.com/ipalalloi/model-kerja-ai)
+[![Version](https://img.shields.io/badge/version-17.1%20Enterprise-blue)](https://github.com/ipalalloi/model-kerja-ai)
 [![Effective Date](https://img.shields.io/badge/effective-2%20Jan%202027-brightgreen)]()
 [![Sentinel](https://img.shields.io/badge/security-PiGO%20Sentinel%20Ed25519-0f172a)](skills/pico/references/proteksi-rilis-sentinel.md)
 [![Multi-Lane SDLC](https://img.shields.io/badge/SDLC-Multi--Lane%20(6%20%7C%203)-0ea5e9)](skills/pico/references/sdlc-multi-lane.md)
@@ -12,11 +12,15 @@
 
 ---
 
-## Apa itu PiGO Framework v17.0?
+## Apa itu PiGO Framework v17.1?
 
-PiGO Framework v17.0 adalah konstitusi model kerja AI generasi awal-2027 yang cepat, bebas konfirmasi administratif yang tidak perlu, terlindungi di fase produksi lewat **PiGO Sentinel**, serta selaras dengan **Google Antigravity (App v2.43.1, CLI v1.6.7, IDE Ext v1.6.2, Web, & Antigravity Android)**, **PICO v4.3** (Claude), dan **Palalloi Research Flow (`PRF v1.0`)**.
+PiGO Framework v17.1 adalah konstitusi model kerja AI yang cepat, otonom beruntun tanpa berhenti per task (*Continuous Lane Autopilot*), tersinkron lintas lane (*Auto-Cascade Multi-Lane*), terlindungi di fase produksi lewat **PiGO Sentinel**, serta selaras dengan **Google Antigravity (App v2.43.1, CLI v1.6.7, IDE Ext v1.6.2, Web, & Antigravity Android)**, **PICO v4.3** (Claude), dan **Palalloi Research Flow (`PRF v1.0`)**.
 
-### Pembaruan Utama v17.0 (2 Januari 2027):
+### Pembaruan Utama v17.1 (2 Januari 2027 — Hasil Evaluasi Proyek Sentinel):
+1. **Continuous Lane Autopilot (*Zero Stop-Per-Task*):** saat `pigo run` / `lanjut` berjalan di suatu lane, agen mengeksekusi beruntun **seluruh `TASK-xxx` `[ ]`** milik lane aktif hingga tuntas (dengan *checkpoint* `claude/STATUS.md` & `.agents/task.md` tiap 2–3 task) — **tanpa berhenti bertanya per task** kecuali *Hard Boundary*/kritis, error berulang `>2×`, atau instruksi baru pengguna.
+2. **Auto-Cascade Multi-Lane (`01-SPEC → 02-DEV-FIX → 03-PROD`):** menggunakan SSOT **`.agents/lane_state.json`** + skrip **`scripts/cascade_lane.{ps1,sh}`** (`pigo cascade [spec|dev]`) melalui 3 mode resmi: *Auto-Spawn Cascade* (`ConversationService/CreateConversation`), *Native `/swarm` Shared Board*, dan *Pull-on-Open Auto-Sync*. Anti-loop `max_cascade_depth = 3`, dan **`03-PROD` wajib berhenti di Gate `OWNER GO`**.
+
+### Pembaruan Sebelumnya v17.0 (2 Januari 2027):
 1. **Eksekusi *Zero-Admin-Friction* & Eskalasi Darurat 1-Tap Android**:
    - Menghilangkan jeda konfirmasi administratif pada alur kerja harian: agen menjalankan tuntas baca status/DB, edit kode/dokumen, uji CLI/CI/browser, `pigo spec`/`sync`/`preflight`, cabang & PR tanpa bertanya berulang.
    - Eskalasi **HANYA** saat darurat / *Hard Boundaries* (deploy/mutasi live produksi, `DROP`/`TRUNCATE`, hapus permanen, `push --force`/`reset --hard`, ubah signature API/RBAC/formula nilai/keuangan, `~/.gemini`/`~/.claude`, atau PII keluar) dalam format **Kartu Keputusan Darurat** (maks 3 butir + `[Rekomendasi]`, siap *1-tap approval* di **Antigravity Android** *Needs you*).
@@ -106,22 +110,23 @@ flowchart LR
 ## Protokol Identitas Wajib (Header & Footer Stamp)
 
 **Pembuka Respons (Baris Pertama):**
-> 🛡️ **PiGO Framework v17.0** *(Berlaku: 2 Januari 2027)* | **Governance:** PIOM-SDCM v0.9 · PICO v4.3 · PRF v1.0
+> 🛡️ **PiGO Framework v17.1** *(Berlaku: 2 Januari 2027)* | **Governance:** PIOM-SDCM v0.9 · PICO v4.3 · PRF v1.0
 
 **Penutup Respons (Baris Terakhir):**
 ```markdown
 ---
-⚡ **PiGO v17.0 Active** *(Eff: 2 Jan 2027)* · **Verifikasi:** `<Lolos / Sebagian / Belum / N/A>` · **Wadah:** `<Nama Proyek / Global>` · **Status:** `<Selesai / In-Progress / Menunggu Keputusan>`
+⚡ **PiGO v17.1 Active** *(Eff: 2 Jan 2027)* · **Verifikasi:** `<Lolos / Sebagian / Belum / N/A>` · **Wadah:** `<Nama Proyek / Global>` · **Status:** `<Selesai / In-Progress / Menunggu Keputusan>`
 ```
 
 ---
 
-## Pintasan Perintah PiGO (PiGO Shortcuts v17.0)
+## Pintasan Perintah PiGO (PiGO Shortcuts v17.1)
 
 | Perintah | Deskripsi Tindakan Otonom Agen |
 |---|---|
 | `pigo new-project <nama> [lean\|full]` | Otomatis buat repo GitHub **`private`** (`scripts/init_project_repo.ps1`/`.sh` + `.gitignore` + *Secret Guard*) & lane SDLC |
 | `pigo init-lanes [full\|lean]` | Buat ruang chat lane idempotent via `scripts/init_sdlc_lanes.ps1` (`ConversationService` lokal + fallback kartu) |
+| `pigo cascade [spec\|dev]` | Sinkron otomatis lintas lane via `.agents/lane_state.json` & `cascade_lane.{ps1,sh}` (`01-SPEC → 02-DEV-FIX → 03-PROD`; stop di `OWNER GO`) |
 | `pigo spec [topik]` | Susun `docs/01_RANCANGAN_ADR.md`, `02_PRD_SRS.md` (`REQ-xxx`), & `03_DIAGRAMS.md` (Mermaid) sebelum coding MVP |
 | `pigo sentinel [audit\|spec]` | Audit *Zero-Blueprint Leakage*, anti-bot/AI-crawler, & susun kontrak *Signed License Lease* / *Agent Pass Token* (`irfan.palalloi.web.id`). Starter proyek baru & auto-sync: [`docs/SENTINEL_PROJECT_STARTER.md`](docs/SENTINEL_PROJECT_STARTER.md) · [`sentinel-contract.json`](sentinel-contract.json) |
 | `pigo run [tugas]` | Eksekusi tuntas *Zero-Admin-Friction* (baca `claude/STATUS.md`, `DESIGN.md`, `docs/`; *Planner → Helium*) |
@@ -145,7 +150,8 @@ flowchart LR
 | v14.0 - v14.2 | Jembatan PICO v4.3, Header/Footer Stamp, Apache+Nginx UU PDP, Trio Gemini 4 & PRF 11-Review | 20 Nov - 6 Des 2026 |
 | v15.0 | Kuartet Gemini 4 + `Gemini Helium`, AGY Android Ready, `DESIGN.md` Anti-Slop, `PIIRedactor` & Workspace Trust | 23 Des 2026 |
 | v16.0 | Multi-Lane SDLC (6/3 lane + `ConversationService`), *Spec-Before-Code* (`docs/01–05`), Kartu 5-Field & *Patch-Overlay* | 30 Des 2026 |
-| **v17.0** | **Zero-Admin-Friction + 1-Tap Android Triage, PiGO Sentinel (`irfan.palalloi.web.id` Ed25519 Lease & Agent Pass Token), *Zero-Blueprint Leakage*, AGY CLI v1.6.7, Anti-Cache LiteSpeed & Repo Hygiene** | **2 Jan 2027** |
+| **v17.1** | **Continuous Lane Autopilot (Zero Stop-Per-Task), Auto-Cascade Multi-Lane (`.agents/lane_state.json` + `pigo cascade` + `/swarm`, anti-loop & `OWNER GO` di `03-PROD`)** | **2 Jan 2027** |
+| v17.0 | Zero-Admin-Friction, PiGO Sentinel (`irfan.palalloi.web.id` Ed25519), *Zero-Blueprint Leakage*, Pure Plugin, Auto-Private Repo & AGY CLI v1.6.7 | 2 Jan 2027 |
 
 ---
 
@@ -153,7 +159,8 @@ flowchart LR
 
 | Rilis | Berkas Arsip | Hash SHA256 |
 |---|---|---|
-| **v17.0** | `model_kerja_v17.0_zero_friction_sentinel.zip` | `9195C610E3594E18703DDBAA091D39FA36F0257612AE73AE5EEA4EB9057632B6` |
+| **v17.1** | `model_kerja_v17.1_autopilot_cascade.zip` | `D65EFCF40144A3B421BD3939F13ACDEB39D0F8114DA579014A5FD105D7799CDA` |
+| v17.0 | `model_kerja_v17.0_zero_friction_sentinel.zip` | `9195C610E3594E18703DDBAA091D39FA36F0257612AE73AE5EEA4EB9057632B6` |
 | v16.0 | `model_kerja_v16.0_multilane_sdlc.zip` | `446B12A6A60BD1A2A6880D159D7D41B15981CC4B9C3A3256922F61597D457F30` |
 | v15.0 | `model_kerja_v15.0_helium_android_designmd.zip` | `A73C8BC3E146830277B72EE4AD8F4058A1F1B421425BA3D5B249951C6EF7F0E3` |
 | v14.2 | `model_kerja_v14.2_gemini4_trio_pico43.zip` | `C2FA9C5958BDFBBF058076E37C33E55A1AE58AA2E4AA8E9E82BD0ECC16FF3AFC` |

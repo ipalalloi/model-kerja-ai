@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 # ==============================================================================
-# PiGO Framework v17.0 — Auto-Private GitHub Repo Initializer (macOS/Linux/WSL)
+# PiGO Framework v17.1 — Auto-Private GitHub Repo Initializer (macOS/Linux/WSL)
 # Membuat proyek baru / menginisialisasi proyek lokal + GitHub repo PRIVAT
 # otomatis dengan pengaman .gitignore & Secret Guard (nol .env ter-push).
 # ==============================================================================
@@ -96,7 +96,7 @@ fi
 REPO_FULL="${OWNER}/${SLUG}"
 NEW_REPO_URL="https://github.com/new?owner=${OWNER}&name=${SLUG}&visibility=private"
 
-echo ">>> PiGO v17.0 Auto-Private Repo Initializer (Unix)"
+echo ">>> PiGO v17.1 Auto-Private Repo Initializer (Unix)"
 echo "    Slug   : $SLUG"
 echo "    Target : $TARGET_DIR"
 echo "    GitHub : $REPO_FULL (PRIVATE)"

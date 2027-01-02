@@ -1,7 +1,7 @@
-﻿# PiGO Framework v17.0 — Cursor & Cross-IDE Bootstrap Rule (Eff: 2 Januari 2027)
+﻿# PiGO Framework v17.1 — Cursor & Cross-IDE Bootstrap Rule (Eff: 2 Januari 2027)
 
 Sebelum mengeksekusi tugas apa pun di repositori ini, Anda WAJIB:
-1. Membaca dan mematuhi konstitusi utama di `AGENTS.md` (PiGO Framework v17.0).
-2. Membaca status sinkronisasi proyek di `claude/STATUS.md` (Kartu Serah Terima 5-field: `BASELINE`, `DONE`, `DO_NOT_RERUN`, `BLOCKED`, `NEXT`), `DESIGN.md` (bila menyentuh UI), dokumen `docs/01–05` relevan (`skills/pico/references/sdlc-multi-lane.md`), serta `.agents/working.md` & `.agents/task.md`.
-3. Menyertakan Header Pembuka (`PiGO Framework v17.0 — Berlaku: 2 Januari 2027`) dan Footer Verifikasi pada setiap respons sesuai Bab 1 `AGENTS.md`.
-4. Menerapkan **Zero-Admin-Friction** (eksekusi tuntas tanpa konfirmasi administratif; eskalasi hanya untuk *Hard Boundaries*), *Spec-Before-Code*, *Single-Writer* per lane, Standar `DESIGN.md` Anti-Slop, Keamanan Apache + Nginx + LiteSpeed + Docker, **PiGO Sentinel** (`skills/pico/references/proteksi-rilis-sentinel.md`), PII Redaction & UU PDP, Patch-Overlay Deploy, serta Gerbang Verifikasi Bukti (pisahkan `LOKAL` vs `STAGING/LIVE`).
+1. Membaca dan mematuhi konstitusi utama di `AGENTS.md` (PiGO Framework v17.1).
+2. Membaca status sinkronisasi proyek di `.agents/lane_state.json` (cek delta upstream), `claude/STATUS.md` (Kartu Serah Terima 5-field: `BASELINE`, `DONE`, `DO_NOT_RERUN`, `BLOCKED`, `NEXT`), `DESIGN.md` (bila menyentuh UI), dokumen `docs/01–05` relevan (`skills/pico/references/sdlc-multi-lane.md`), serta `.agents/working.md` & `.agents/task.md`.
+3. Menyertakan Header Pembuka (`PiGO Framework v17.1 — Berlaku: 2 Januari 2027`) dan Footer Verifikasi pada setiap respons sesuai Bab 1 `AGENTS.md`.
+4. Menerapkan **Continuous Lane Autopilot** (eksekusi beruntun seluruh `TASK-xxx` `[ ]` di lane aktif tanpa berhenti per task; checkpoint tiap 2–3 task; eskalasi hanya untuk *Hard Boundaries*/kritis/error `>2×`/instruksi baru), **Auto-Cascade** (`01-SPEC → 02-DEV-FIX → 03-PROD` via `pigo cascade` / `/swarm`, `03-PROD` wajib berhenti di `OWNER GO`), *Spec-Before-Code*, `DESIGN.md` Anti-Slop, Apache + Nginx + LiteSpeed + Docker, **PiGO Sentinel**, PII Redaction & UU PDP, serta Patch-Overlay Deploy.
