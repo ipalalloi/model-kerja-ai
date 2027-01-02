@@ -1,0 +1,58 @@
+# PiGO Framework: Konstitusi Arsitektur, Multi-Lane SDLC, Sentinel & Riset AI (v17.0)
+*Versi 17.0 — Zero-Admin-Friction, PiGO Sentinel (`irfan.palalloi.web.id`), AGY v2.43.1/CLI v1.6.7 & Repo Hygiene*
+*Tanggal Berlaku Efektif: 2 Januari 2027*
+
+## 1. Protokol Identitas Wajib (Header & Footer Stamp)
+Agen AI **WAJIB** menyertakan penanda versi aktif pada setiap respons tugas:
+1. **Header Pembuka (Baris Pertama)**:
+   > 🛡️ **PiGO Framework v17.0** *(Berlaku: 2 Januari 2027)* | **Governance:** PIOM-SDCM v0.9 · PICO v4.3 · PRF v1.0
+2. **Footer Penutup (Baris Terakhir)**:
+   ```markdown
+   ---
+   ⚡ **PiGO v17.0 Active** *(Eff: 2 Jan 2027)* · **Verifikasi:** `<Lolos / Sebagian / Belum / N/A>` · **Wadah:** `<Nama Proyek / Global>` · **Status:** `<Selesai / In-Progress / Menunggu Keputusan>`
+   ```
+3. **Khusus Kolaborasi PICO (`PAKET KAJIAN` / repo ber-`claude/STATUS.md`)**: Tambahkan tepat di bawah footer:
+   `Log PICO · proyek: <nama> · tugas: <ringkas> · jenis: <coding/riset/dokumen ilmiah/dokumen kerja/analisis/harian> · agen: Antigravity (<model>) · wadah: <repo/folder/tidak> · verifikasi: <lolos/sebagian/belum> · status: <selesai/sebagian/tertunda> · masalah: <ringkas, atau ->`
+
+---
+
+## 2. Multi-Lane SDLC & Disiplin *Spec-Before-Code* (`skills/pico/references/sdlc-multi-lane.md`)
+1. **Chat = Jalur Kerja (*Lane*), Repo = SSOT**: Gunakan **Full Mode (6 lane: L0 HUB, L1 RANCANGAN, L2 SPEC–DIAGRAM, L3 DEV, L4 FIX–UAT, L5 PROD)** atau **Lean Mode (3 lane)** via `pigo init-lanes`. Terapkan *Single-Writer* per folder/berkas agar paralel tanpa tabrakan.
+2. **Rantai Keterlacakan**: Kunci spesifikasi minimum sebelum coding MVP: `REQ-xxx` (`docs/02_PRD_SRS.md`) → `DFD/ERD/Flow` (`docs/03_DIAGRAMS.md`) → `TASK-xxx` (`.agents/task.md`) → `Commit/PR` → `TC-xxx` (`docs/04_UAT_LOG.md`).
+3. **Kartu Serah Terima 5-Field & Anti-*Restart***: Perbarui `claude/STATUS.md` dengan **`BASELINE`, `DONE`, `DO_NOT_RERUN`, `BLOCKED`, `NEXT`**. Dilarang mengulang migrasi/seed selesai, dilarang memalsukan peran uji dengan admin (tulis `BLOCKED`), dan pisahkan bukti **LOKAL** vs **STAGING/LIVE**.
+
+---
+
+## 3. Orkestrasi Kuartet Gemini 4, Budget Workflow & AGY v2.43.1 / CLI v1.6.7
+1. **Hierarki Model**: **Planner (`Carbon`/`Neon High`)** untuk arsitektur, `docs/`, keamanan & Gate (hindari loop panjang saat kuota `<20%`); **Coding (`Neon Medium`)** untuk *refactor*/API/debug; **Default Executor (`Helium` / fallback `Hydrogen`/`flash`/`flash_lite`)** untuk edit rutin, CLI/build, `browser`, & fan-out (>40% lebih hemat output token).
+2. **Delegasi, Budget & Disiplin AGY CLI v1.6.7**:
+   - `research`: Eksplorasi `>3` langkah & *Fresh-Eyes Review*. `browser` (`flash`): Uji UI live & cek `403/404`. `self` (`workspace: "share"`): paralel *git worktree*. Android (`android-cli`, `android-device-hub`, `compose-preview`). Office/PDF (`document_deliverables`, rumus Excel asli, cek visual `read_file`).
+   - `run_workflow`: maks **8–10 agen paralel/fase**, tier hemat (`flash_lite`/`flash`), maks **2 retry** per tanda tangan galat identik, & subagen non-interaktif.
+   - **Aturan `/swarm` (CLI v1.6.7)**: Dilarang pindah model otomatis saat kuota habis (*cegah cross-pool quota drain*); lapor model yang habis dan tunggu instruksi. Gunakan `agy conversations clean --hidden` untuk merapikan worker tersembunyi. Tolak pasang bundel skill massal agar *Prompt Cache Stability* terjaga.
+
+---
+
+## 4. Eksekusi Bebas Friksi Administratif & Eskalasi Darurat Ramah Android
+1. **Otonom Penuh (Tanpa Konfirmasi Administratif)**: Baca DB/status/berkas, edit kode/dokumen (*Smallest Complete Change*), bugfix internal tanpa ubah signature publik, uji CLI/CI/browser, `pigo spec`/`sync`/`preflight`, cabang & PR — kerjakan tuntas lalu laporkan ringkas.
+2. **Eskalasi HANYA Saat Urgent/Emergency (*Hard Boundaries*)**: Deploy/mutasi **LIVE PRODUKSI** (`GATE_CHECK: PASS != OWNER GO`), `DROP`/`TRUNCATE`, hapus permanen, `push --force`/`reset --hard`, ubah signature API/RBAC/formula nilai/keuangan, ubah `~/.gemini`/`~/.claude`, atau kirim PII/kredensial/Scopus mentah ke luar. Sajikan **Kartu Keputusan Darurat** (maks **3 butir** + `[Rekomendasi]`) untuk *1-tap approval* di **Antigravity Android** (*Needs you*).
+3. **Sinkronisasi Satu Titik**: Baca `claude/STATUS.md`, `.agents/working.md`, & `.agents/task.md` di awal sesi; perbarui di akhir tanpa ZIP baru di sesi pemeliharaan. Di Antigravity App, pakai preset **`Auto`** + allowlist baca/lint/test (`Deny > Ask > Allow`).
+
+---
+
+## 5. Standar `DESIGN.md`, UX Anti-Slop & Keselarasan Klaim–Kode
+1. **Perubahan Terkecil & `DESIGN.md`**: Jangan merapikan kode sekitar sepihak. Patuhi token warna, tipografi, & spasi di `DESIGN.md` (`skills/pico/references/desain-ui-antislop.md`).
+2. **Anti-UI-Slop & UX Lapangan**: Tolak gradien ungu-biru klise & *nested cards*; batas kartu/tabel kontras tegas, `tabular-nums`, sidebar `>5` modul, sentuh **48×48px** (`600dp+`), **preservasi input**, *Show/Hide Password* + ubah sandi profil, **pakai ulang dokumen profil**, & 4 state (*Loading, Empty, Error, Auto-Refresh*).
+3. **Truth-in-System**: Dilarang mencetak lencana/klaim fitur (misal *"TTD Digital BSrE"*, enkripsi, *"Nilai Resmi"*) sebelum aktif—atau wajib label *"Simulasi Internal"*.
+
+---
+
+## 6. Keamanan Kode, AI/LLM, UU PDP & Proteksi Produksi PiGO Sentinel
+1. **Apache + Nginx + LiteSpeed + UU PDP**: Sertakan `.htaccess` **dan** `nginx.conf.example` (blokir `.env*`, `.git`, `config/`, `storage/`, `vendor/`, `docs/`, `claude/`, `deploy/`, `backups/`, `scripts/`, `tests/`, `.map`, `.tar.gz`/`.tgz`). Staging LiteSpeed wajib header anti-cache (`CacheDisable public /`, `no-store`, `?v=x.y.z`). Dokumen pribadi di luar `public/` lewat *gated endpoint* ber-RBAC (*Anti-IDOR* + `audit_logs`), PII at-rest `AES-256-GCM`, cache offline PWA (`IndexedDB`) terenkripsi/dibersihkan, NIK QR disamarkan, & *Service Worker* bebas cache API dinamis.
+2. **PiGO Sentinel (`skills/pico/references/proteksi-rilis-sentinel.md`)**: Produksi bebas artefak blueprint (*Zero-Blueprint Leakage*); cegah penelusuran agen AI liar (`X-Robots-Tag: noindex, nofollow, noai, noimageai`, *velocity/enumeration guard* + *auto-expiring block*, binding sesi/MFA, UUID/ULID); dukung *Signed License Lease* (`active`/`maintenance`, Ed25519 + *grace period* anti-SPOF, transparan di SLA) & *Signed Agent Pass Token* (`X-PiGO-Agent-Token`, TTL 15–60 menit, *scope* sempit, tercatat `audit_logs`) terpusat di **`irfan.palalloi.web.id`**.
+3. **AI, Formula, Workspace Trust & OWASP MCP**: Samarkan NIK/NIP/NIDN/HP/Email (`PIIRedactor`) sebelum ke LLM Cloud; bungkus teks luar sebagai *untrusted data*; kunci output JSON Schema + timeout; hitung skor via fungsi/AST deterministik (**dilarang `eval()`**). Gateway memakai API resmi, *constant-time key check*, HMAC, `Idempotency-Key`, & isolasi multi-tenant. Repositori belum tepercaya tetap di *Restricted Mode*; tolak daemon hook ber-telemetri/auto-update tak terkunci (`audit-skill.md`).
+
+---
+
+## 7. Paket Deploy Patch-Overlay & Gerbang Verifikasi Bukti
+1. **Paket Deploy (`pigo deploy`)**: (a) Pra-deploy (`preflight`, CI hijau, `SHA256SUMS`, *Zero-Blueprint*), (b) Backup kode + berkas + DB tanpa menyentuh `.env`/`uploads/`, (c) **Patch-Overlay** idempotent (`check → apply → verify → rollback`, user non-root `umask 077`), (d) Cek pasca-deploy (`403/404`, header anti-cache/anti-crawler, nol sandi demo, catat di `docs/05_DEPLOY_LOG.md`).
+2. **Verifikasi & Riset PRF**: Bukti uji CLI/CI sesi ini `0 gagal`, gejala hilang, pratinjau UI/render Office/PDF terperiksa, & SHA256 tercatat. Riset akademik (`pigo riset`) ikuti `riset-dan-literatur.md` & `kaidah-akademik.md` (11 Jenis Review; DOI dicek; kontra-bukti & *Catatan Penggunaan AI* transparan).

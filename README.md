@@ -33,6 +33,35 @@ PiGO Framework v17.0 adalah konstitusi model kerja AI generasi awal-2027 yang ce
 
 ---
 
+## PiGO Anywhere — Akses & Sinkronisasi Lintas Perangkat (Win / Mac / Linux / Web / Android)
+
+Model kerja ini bebas ketergantungan path mesin lokal (`plugin.json` + installer 1-perintah + *Personal Cloud Skills*).
+
+### 1. Pasang / Perbarui di Komputer Baru (Windows, macOS, Linux, WSL)
+```powershell
+# Windows PowerShell (mode standalone — default)
+irm https://raw.githubusercontent.com/ipalalloi/model-kerja-ai/main/install.ps1 | iex
+
+# Windows PowerShell (mode Antigravity Plugin — pigo-framework)
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ipalalloi/model-kerja-ai/main/install.ps1))) -Mode plugin
+```
+
+```bash
+# macOS / Linux / WSL (mode standalone — default)
+curl -fsSL https://raw.githubusercontent.com/ipalalloi/model-kerja-ai/main/install.sh | bash
+
+# macOS / Linux / WSL (mode Antigravity Plugin)
+curl -fsSL https://raw.githubusercontent.com/ipalalloi/model-kerja-ai/main/install.sh | bash -s -- --mode plugin
+```
+> Pilih **salah satu mode** (`standalone` **atau** `plugin`) pada satu komputer agar aturan tidak dimuat dua kali. Jalankan ulang perintah yang sama kapan pun untuk memperbarui ke versi terbaru.
+
+### 2. Akses dari HP Android, Tablet, atau Browser Tanpa PC Menyala (**Remote Agents**)
+1. **Upload 1× Personal Cloud Skills ke Akun Google:** buka **Plugins → Skills → `+` (Add Skill)** di Antigravity App atau `antigravity.google.com`, lalu unggah folder `skills/pico` dan `skills/pigo-shortcuts` (tersimpan di akun Google & aktif di semua sesi Remote Agents; batas 2 MiB / 100 berkas).
+2. **Sertakan Aturan di Repo Proyek:** pastikan setiap repo GitHub proyek memuat `AGENTS.md`, `.agents/skills/`, dan `claude/STATUS.md` (otomatis terbaca di Desktop, Web, Android, Cursor, & Claude PICO).
+3. **Jaga Rahasia Tetap di Luar Git:** simpan `.env`, API key LLM, dan kunci privat Ed25519 hanya di **Network Secrets / Environment Variables** (Remote Agents) atau *password manager* terenkripsi.
+
+---
+
 ## Arsitektur *Multi-Lane SDLC* & *PiGO Sentinel*
 
 ```mermaid
@@ -115,7 +144,7 @@ flowchart LR
 
 | Rilis | Berkas Arsip | Hash SHA256 |
 |---|---|---|
-| **v17.0** | `model_kerja_v17.0_zero_friction_sentinel.zip` | `A3BBFBD5D9B4E67B4860F9DDC06643583121EF97B6BA1C2DA5A16A7D818D9B70` |
+| **v17.0** | `model_kerja_v17.0_zero_friction_sentinel.zip` | `D9A37CBCB44824727DB2F0B89C3B4A84DF09419D60C28AC83AA14F2ABB953D61` |
 | v16.0 | `model_kerja_v16.0_multilane_sdlc.zip` | `446B12A6A60BD1A2A6880D159D7D41B15981CC4B9C3A3256922F61597D457F30` |
 | v15.0 | `model_kerja_v15.0_helium_android_designmd.zip` | `A73C8BC3E146830277B72EE4AD8F4058A1F1B421425BA3D5B249951C6EF7F0E3` |
 | v14.2 | `model_kerja_v14.2_gemini4_trio_pico43.zip` | `C2FA9C5958BDFBBF058076E37C33E55A1AE58AA2E4AA8E9E82BD0ECC16FF3AFC` |

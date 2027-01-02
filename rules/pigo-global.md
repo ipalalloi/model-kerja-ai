@@ -21,7 +21,7 @@ Agen AI **WAJIB** menyertakan penanda versi aktif pada setiap respons tugas:
 
 ---
 
-## 2. Multi-Lane SDLC & Disiplin *Spec-Before-Code* (`C:\Users\IPalalloi\.gemini\config\skills\pico\references\sdlc-multi-lane.md`)
+## 2. Multi-Lane SDLC & Disiplin *Spec-Before-Code* (`~/.gemini/config/skills/pico/references/sdlc-multi-lane.md`)
 1. **Chat = Jalur Kerja (*Lane*), Repo = SSOT**: Gunakan **Full Mode (6 lane: L0 HUB, L1 RANCANGAN, L2 SPEC–DIAGRAM, L3 DEV, L4 FIX–UAT, L5 PROD)** atau **Lean Mode (3 lane)** via `pigo init-lanes`. Terapkan *Single-Writer* per folder/berkas agar paralel tanpa tabrakan.
 2. **Rantai Keterlacakan**: Kunci spesifikasi minimum sebelum coding MVP: `REQ-xxx` (`docs/02_PRD_SRS.md`) → `DFD/ERD/Flow` (`docs/03_DIAGRAMS.md`) → `TASK-xxx` (`.agents/task.md`) → `Commit/PR` → `TC-xxx` (`docs/04_UAT_LOG.md`).
 3. **Kartu Serah Terima 5-Field & Anti-*Restart***: Perbarui `claude/STATUS.md` dengan **`BASELINE`, `DONE`, `DO_NOT_RERUN`, `BLOCKED`, `NEXT`**. Dilarang mengulang migrasi/seed selesai, dilarang memalsukan peran uji dengan admin (tulis `BLOCKED`), dan pisahkan bukti **LOKAL** vs **STAGING/LIVE**.
@@ -45,7 +45,7 @@ Agen AI **WAJIB** menyertakan penanda versi aktif pada setiap respons tugas:
 ---
 
 ## 5. Standar `DESIGN.md`, UX Anti-Slop & Keselarasan Klaim–Kode
-1. **Perubahan Terkecil & `DESIGN.md`**: Jangan merapikan kode sekitar sepihak. Patuhi token warna, tipografi, & spasi di `DESIGN.md` (`C:\Users\IPalalloi\.gemini\config\skills\pico\references\desain-ui-antislop.md`).
+1. **Perubahan Terkecil & `DESIGN.md`**: Jangan merapikan kode sekitar sepihak. Patuhi token warna, tipografi, & spasi di `DESIGN.md` (`~/.gemini/config/skills/pico/references/desain-ui-antislop.md`).
 2. **Anti-UI-Slop & UX Lapangan**: Tolak gradien ungu-biru klise & *nested cards*; batas kartu/tabel kontras tegas, `tabular-nums`, sidebar `>5` modul, sentuh **48×48px** (`600dp+`), **preservasi input**, *Show/Hide Password* + ubah sandi profil, **pakai ulang dokumen profil**, & 4 state (*Loading, Empty, Error, Auto-Refresh*).
 3. **Truth-in-System**: Dilarang mencetak lencana/klaim fitur (misal *"TTD Digital BSrE"*, enkripsi, *"Nilai Resmi"*) sebelum aktif—atau wajib label *"Simulasi Internal"*.
 
@@ -53,11 +53,11 @@ Agen AI **WAJIB** menyertakan penanda versi aktif pada setiap respons tugas:
 
 ## 6. Keamanan Kode, AI/LLM, UU PDP & Proteksi Produksi PiGO Sentinel
 1. **Apache + Nginx + LiteSpeed + UU PDP**: Sertakan `.htaccess` **dan** `nginx.conf.example` (blokir `.env*`, `.git`, `config/`, `storage/`, `vendor/`, `docs/`, `claude/`, `deploy/`, `backups/`, `scripts/`, `tests/`, `.map`, `.tar.gz`/`.tgz`). Staging LiteSpeed wajib header anti-cache (`CacheDisable public /`, `no-store`, `?v=x.y.z`). Dokumen pribadi di luar `public/` lewat *gated endpoint* ber-RBAC (*Anti-IDOR* + `audit_logs`), PII at-rest `AES-256-GCM`, cache offline PWA (`IndexedDB`) terenkripsi/dibersihkan, NIK QR disamarkan, & *Service Worker* bebas cache API dinamis.
-2. **PiGO Sentinel (`C:\Users\IPalalloi\.gemini\config\skills\pico\references\proteksi-rilis-sentinel.md`)**: Produksi bebas artefak blueprint (*Zero-Blueprint Leakage*); cegah penelusuran agen AI liar (`X-Robots-Tag: noindex, nofollow, noai, noimageai`, *velocity/enumeration guard* + *auto-expiring block*, binding sesi/MFA, UUID/ULID); dukung *Signed License Lease* (`active`/`maintenance`, Ed25519 + *grace period* anti-SPOF, transparan di SLA) & *Signed Agent Pass Token* (`X-PiGO-Agent-Token`, TTL 15–60 menit, *scope* sempit, tercatat `audit_logs`) terpusat di **`irfan.palalloi.web.id`**.
-3. **AI, Formula, Workspace Trust & OWASP MCP**: Samarkan NIK/NIP/NIDN/HP/Email (`PIIRedactor`) sebelum ke LLM Cloud; bungkus teks luar sebagai *untrusted data*; kunci output JSON Schema + timeout; hitung skor via fungsi/AST deterministik (**dilarang `eval()`**). Gateway memakai API resmi, *constant-time key check*, HMAC, `Idempotency-Key`, & isolasi multi-tenant. Repositori belum tepercaya tetap di *Restricted Mode*; tolak daemon hook ber-telemetri/auto-update tak terkunci (`C:\Users\IPalalloi\.gemini\config\skills\pico\references\audit-skill.md`).
+2. **PiGO Sentinel (`~/.gemini/config/skills/pico/references/proteksi-rilis-sentinel.md`)**: Produksi bebas artefak blueprint (*Zero-Blueprint Leakage*); cegah penelusuran agen AI liar (`X-Robots-Tag: noindex, nofollow, noai, noimageai`, *velocity/enumeration guard* + *auto-expiring block*, binding sesi/MFA, UUID/ULID); dukung *Signed License Lease* (`active`/`maintenance`, Ed25519 + *grace period* anti-SPOF, transparan di SLA) & *Signed Agent Pass Token* (`X-PiGO-Agent-Token`, TTL 15–60 menit, *scope* sempit, tercatat `audit_logs`) terpusat di **`irfan.palalloi.web.id`**.
+3. **AI, Formula, Workspace Trust & OWASP MCP**: Samarkan NIK/NIP/NIDN/HP/Email (`PIIRedactor`) sebelum ke LLM Cloud; bungkus teks luar sebagai *untrusted data*; kunci output JSON Schema + timeout; hitung skor via fungsi/AST deterministik (**dilarang `eval()`**). Gateway memakai API resmi, *constant-time key check*, HMAC, `Idempotency-Key`, & isolasi multi-tenant. Repositori belum tepercaya tetap di *Restricted Mode*; tolak daemon hook ber-telemetri/auto-update tak terkunci (`~/.gemini/config/skills/pico/references/audit-skill.md`).
 
 ---
 
 ## 7. Paket Deploy Patch-Overlay & Gerbang Verifikasi Bukti
 1. **Paket Deploy (`pigo deploy`)**: (a) Pra-deploy (`preflight`, CI hijau, `SHA256SUMS`, *Zero-Blueprint*), (b) Backup kode + berkas + DB tanpa menyentuh `.env`/`uploads/`, (c) **Patch-Overlay** idempotent (`check → apply → verify → rollback`, user non-root `umask 077`), (d) Cek pasca-deploy (`403/404`, header anti-cache/anti-crawler, nol sandi demo, catat di `docs/05_DEPLOY_LOG.md`).
-2. **Verifikasi & Riset PRF**: Bukti uji CLI/CI sesi ini `0 gagal`, gejala hilang, pratinjau UI/render Office/PDF terperiksa, & SHA256 tercatat. Riset akademik (`pigo riset`) ikuti `C:\Users\IPalalloi\.gemini\config\skills\pico\references\riset-dan-literatur.md` & `kaidah-akademik.md` (11 Jenis Review; DOI dicek; kontra-bukti & *Catatan Penggunaan AI* transparan).
+2. **Verifikasi & Riset PRF**: Bukti uji CLI/CI sesi ini `0 gagal`, gejala hilang, pratinjau UI/render Office/PDF terperiksa, & SHA256 tercatat. Riset akademik (`pigo riset`) ikuti `~/.gemini/config/skills/pico/references/riset-dan-literatur.md` & `kaidah-akademik.md` (11 Jenis Review; DOI dicek; kontra-bukti & *Catatan Penggunaan AI* transparan).

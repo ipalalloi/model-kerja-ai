@@ -1,0 +1,17 @@
+{
+  "name": "pigo-framework",
+  "displayName": "PiGO Framework",
+  "version": "17.0.0",
+  "description": "Konstitusi PiGO Framework v17.0 (Zero-Admin-Friction, PiGO Sentinel, Multi-Lane SDLC, DESIGN.md Anti-Slop, UU PDP, PICO v4.3 & PRF 11-Review) untuk lintas perangkat.",
+  "author": {
+    "name": "Irfan Palalloi",
+    "url": "https://github.com/ipalalloi"
+  },
+  "homepage": "https://github.com/ipalalloi/model-kerja-ai",
+  "repository": "https://github.com/ipalalloi/model-kerja-ai",
+  "suggestedPrompts": [
+    "pigo init-lanes lean — Siapkan ruang kerja Multi-Lane SDLC untuk proyek ini",
+    "pigo spec — Susun rancangan ADR, PRD/SRS, dan diagram Mermaid sebelum coding",
+    "pigo sentinel audit — Audit Zero-Blueprint Leakage dan keamanan rilis produksi"
+  ]
+}

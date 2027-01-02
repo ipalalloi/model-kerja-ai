@@ -1,5 +1,5 @@
 ﻿# ==============================================================================
-# PiGO Framework v16.0 — Multi-Lane SDLC Conversation Spawner (Idempotent)
+# PiGO Framework v17.0 — Multi-Lane SDLC Conversation Spawner (Idempotent)
 # Membuat ruang chat terstruktur di Google Antigravity lewat ConversationService
 # lokal (HTTP+JSON). Aman dijalankan berulang kali (tanpa duplikat lane).
 # ==============================================================================
@@ -58,7 +58,7 @@ function Show-StarterCards {
     Write-Host ""
 }
 
-Write-Host ">>> PiGO v16.0 Multi-Lane SDLC Spawner — Project: [$ProjectTag] | Mode: $Mode | DryRun: $DryRun" -ForegroundColor Cyan
+Write-Host ">>> PiGO v17.0 Multi-Lane SDLC Spawner — Project: [$ProjectTag] | Mode: $Mode | DryRun: $DryRun" -ForegroundColor Cyan
 
 if ($DryRun) {
     Show-StarterCards -Reason "DryRun — tidak memanggil ConversationService"

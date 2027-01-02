@@ -21,7 +21,7 @@ description: >-
 ### 1. `pigo init-lanes [full|lean]`
 * **Agen Pelaksana**: Executor `Helium` menjalankan `scripts/init_sdlc_lanes.ps1`.
 * **Tindakan Otonom**:
-  1. Baca `C:\Users\IPalalloi\.gemini\config\skills\pico\references\sdlc-multi-lane.md`.
+  1. Baca `~/.gemini/config/skills/pico/references/sdlc-multi-lane.md`.
   2. Jalankan `powershell -ExecutionPolicy Bypass -File scripts/init_sdlc_lanes.ps1 -ProjectTag "<TAG>" -Mode <full|lean>` (idempotent via `ConversationService` lokal, tanpa duplikat lane).
   3. **Full Mode (6 lane)**: `00-HUB`, `01-RANCANGAN`, `02-SPEC-DIAGRAM`, `03-DEV`, `04-FIX-UAT`, `05-PROD`. **Lean Mode (3 lane)**: `01-SPEC`, `02-DEV-FIX`, `03-PROD`.
   4. Bila di luar Antigravity desktop/sandbox memblokir loopback, tampilkan kartu pembuka chat siap salin.
@@ -35,7 +35,7 @@ description: >-
 ### 3. `pigo sentinel [audit|spec]` *(BARU v17.0)*
 * **Agen Pelaksana**: `Carbon` / `Neon` + `research` (*Fresh-Eyes Review*).
 * **Tindakan Otonom**:
-  1. Baca `C:\Users\IPalalloi\.gemini\config\skills\pico\references\proteksi-rilis-sentinel.md`.
+  1. Baca `~/.gemini/config/skills/pico/references/proteksi-rilis-sentinel.md`.
   2. Mode **`audit`**: periksa *Zero-Blueprint Leakage* di `build_upload.ps1`/`.htaccess`/`nginx.conf.example`, header `X-Robots-Tag: noindex, nofollow, noai, noimageai`, anti-cache staging LiteSpeed, rate-limit/*auto-expiring block*, MFA peran sensitif, UUID/ULID, serta pemisahan Public Key/Private Key.
   3. Mode **`spec`**: siapkan kontrak integrasi *Signed License Lease* (`active`/`maintenance`, Ed25519 + cache 24–72 jam + *grace period* 48 jam) & *Signed Short-Lived Agent Pass Token* (`X-PiGO-Agent-Token`, TTL 15–60 menit, tercatat `audit_logs`) dari hub **`irfan.palalloi.web.id`** beserta klausul transparansi SLA.
 
@@ -48,7 +48,7 @@ description: >-
 
 ### 5. `pigo ui [target/halaman]`
 * **Agen Pelaksana**: `Neon / Carbon` + `browser` (*Helium*) / `compose-preview`.
-* **Tindakan Otonom**: Baca `C:\Users\IPalalloi\.gemini\config\skills\pico\references\desain-ui-antislop.md` & `DESIGN.md` proyek; bangun/poles antarmuka bebas *AI slop* (kontras WCAG AA, batas kartu tegas, `tabular-nums`, preservasi input, pakai ulang berkas profil, responsif ponsel hingga foldable `600dp+`) lalu verifikasi visualnya.
+* **Tindakan Otonom**: Baca `~/.gemini/config/skills/pico/references/desain-ui-antislop.md` & `DESIGN.md` proyek; bangun/poles antarmuka bebas *AI slop* (kontras WCAG AA, batas kartu tegas, `tabular-nums`, preservasi input, pakai ulang berkas profil, responsif ponsel hingga foldable `600dp+`) lalu verifikasi visualnya.
 
 ### 6. `pigo android [tugas]`
 * **Agen Pelaksana**: `Orchestrator` + skill resmi `android-cli`, `android-device-hub`, dan `compose-preview`.
