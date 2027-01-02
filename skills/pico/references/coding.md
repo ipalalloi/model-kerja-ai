@@ -38,7 +38,9 @@ Uji yang hanya bisa jalan di server (misalnya butuh MySQL) membuat verifikasi be
 Agar alur pengembangan tidak terhambat konfirmasi administratif yang tidak perlu:
 - **Otonom Penuh (Tanpa Bertanya):** pembacaan DB/status/berkas, edit kode/dokumen terfokus, *refactor*/bugfix internal, uji CLI/CI/browser, `pigo spec`, `pigo sync`, `pigo preflight`, pembuatan cabang, dan pembukaan PR — kerjakan tuntas lalu laporkan ringkas.
 - **Berhenti HANYA untuk *Emergency / Hard Boundaries*:** deploy/mutasi live produksi (`OWNER GO`), `DROP`/`TRUNCATE`, hapus permanen, `push --force`/`reset --hard`, ubah signature API/RBAC/formula nilai/keuangan, ubah `~/.gemini`/`~/.claude`, atau kirim PII/kredensial/Scopus mentah ke luar. Sajikan **Kartu Keputusan Darurat** (maks 3 butir + `[Rekomendasi]`) agar mudah disetujui 1-tap lewat **Antigravity Android** (*Needs you*).
-- **Resep Izin Antigravity App (`Settings → Permissions`):** gunakan preset **`Auto`** (bukan `Turbo`) dan tambahkan allowlist perintah baca/lint/test aman (misal `git`, `php -l`, `npm test`, `python`, `node --check`). Urutan evaluasi selalu **`Deny > Ask > Allow`**.
+- **Resep Izin Antigravity App (`Settings → Permissions`):** urutan evaluasi selalu **`Deny > Ask > Allow`** (selalu menang di atas preset).
+  - **Host ber-sandbox (macOS/Linux):** gunakan preset **`Auto`** + allowlist perintah baca/lint/test aman (`git`, `php -l`, `npm test`, `python`, `node --check`).
+  - **Windows non-sandbox (`Auto` belum tersedia):** gunakan preset **`Turbo` + aturan `Deny`/`Ask`** pada *Terminal commands* (`Deny`: `rm -rf /`, `git push --force`, `git reset --hard`, `DROP DATABASE`, `TRUNCATE`; `Ask`: `gh repo delete`, `deploy`, `ssh`), **ATAU** **`Request Review` + allowlist `Allow`** perintah baca/lint/test aman bila ingin pengamanan maksimum.
 
 ## Paket deploy
 Deploy ke server live selalu ditanyakan (inti bagian 5), tetapi disiapkan sampai pemilik cukup menyetujui sekali. Satu paket berisi:

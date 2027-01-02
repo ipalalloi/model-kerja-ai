@@ -14,6 +14,7 @@ param(
     [string[]]$ImpactedTasks = @(),
     [string]$StatePath = ".agents\lane_state.json",
     [string]$DefaultModel = "flash",
+    [switch]$StepMode,
     [switch]$AutoSpawn,
     [switch]$DryRun
 )
@@ -78,13 +79,21 @@ if ($FromLane -eq "spec") {
     $state.spec_rev = $nextRev
     $targetLane = "02-DEV-FIX"
     $chatTitle = "[$ProjectTag] 02-DEV-FIX · Sync r$nextRev"
-    $autopilotPrompt = "pigo run | [AUTO-CASCADE r$nextRev dari 01-SPEC] Baca .agents/lane_state.json, claude/STATUS.md, .agents/task.md, dan docs/01-03. Ringkasan delta: $cleanSummary. Eksekusi beruntun seluruh TASK-xxx berstatus [ ] yang terdampak TANPA berhenti konfirmasi per task (checkpoint claude/STATUS.md & .agents/task.md tiap 2-3 task). Berhenti hanya jika menyentuh Hard Boundary/kritis, error berulang >2x, atau instruksi baru pengguna. Setelah seluruh task & uji selesai (0 gagal), perbarui dev_synced_spec_rev=$nextRev dan jalankan: pigo cascade dev."
+    if ($StepMode) {
+        $autopilotPrompt = "pigo step | [CASCADE PER-TASK r$nextRev dari 01-SPEC] Baca .agents/lane_state.json, claude/STATUS.md, .agents/task.md, dan docs/01-03. Ringkasan delta: $cleanSummary. Kerjakan TEPAT 1 TASK-xxx [ ] terdampak berikutnya, jalankan uji, perbarui claude/STATUS.md & .agents/task.md, lalu berhenti untuk review pengguna."
+    } else {
+        $autopilotPrompt = "/goal pigo run | [AUTO-CASCADE r$nextRev dari 01-SPEC] Baca .agents/lane_state.json, claude/STATUS.md, .agents/task.md, dan docs/01-03. Ringkasan delta: $cleanSummary. Eksekusi beruntun seluruh TASK-xxx berstatus [ ] yang terdampak TANPA berhenti konfirmasi per task (checkpoint claude/STATUS.md & .agents/task.md tiap 2-3 task). Berhenti hanya jika menyentuh Hard Boundary/kritis, error berulang >2x, atau instruksi baru pengguna. Setelah seluruh task & uji selesai (0 gagal), perbarui dev_synced_spec_rev=$nextRev dan jalankan: pigo cascade dev."
+    }
 } else {
     $nextRev = $state.dev_rev + 1
     $state.dev_rev = $nextRev
     $targetLane = "03-PROD"
     $chatTitle = "[$ProjectTag] 03-PROD · Sync r$nextRev"
-    $autopilotPrompt = "pigo preflight | [AUTO-CASCADE r$nextRev dari 02-DEV-FIX] Baca .agents/lane_state.json, claude/STATUS.md, dan docs/04_UAT_LOG.md. Ringkasan delta: $cleanSummary. Jalankan pigo preflight, audit Zero-Blueprint Leakage, siapkan paket Patch-Overlay (check -> apply -> verify -> rollback, SHA256SUMS), catat ke docs/05_DEPLOY_LOG.md, dan perbarui prod_synced_dev_rev=$nextRev. WAJIB BERHENTI di Gate OWNER GO — DILARANG auto-deploy atau mutasi server live tanpa persetujuan eksplisit pemilik."
+    if ($StepMode) {
+        $autopilotPrompt = "pigo step | [CASCADE PER-TASK r$nextRev dari 02-DEV-FIX] Baca .agents/lane_state.json, claude/STATUS.md, dan docs/04_UAT_LOG.md. Ringkasan delta: $cleanSummary. Jalankan 1 langkah preflight/audit Zero-Blueprint berikutnya, catat ke docs/05_DEPLOY_LOG.md, lalu berhenti untuk review (tetap wajib OWNER GO sebelum live)."
+    } else {
+        $autopilotPrompt = "/goal pigo preflight | [AUTO-CASCADE r$nextRev dari 02-DEV-FIX] Baca .agents/lane_state.json, claude/STATUS.md, dan docs/04_UAT_LOG.md. Ringkasan delta: $cleanSummary. Jalankan pigo preflight, audit Zero-Blueprint Leakage, siapkan paket Patch-Overlay (check -> apply -> verify -> rollback, SHA256SUMS), catat ke docs/05_DEPLOY_LOG.md, dan perbarui prod_synced_dev_rev=$nextRev. WAJIB BERHENTI di Gate OWNER GO — DILARANG auto-deploy atau mutasi server live tanpa persetujuan eksplisit pemilik."
+    }
 }
 
 $state.cascade_depth = $nextDepth

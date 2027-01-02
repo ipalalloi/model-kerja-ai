@@ -1,8 +1,8 @@
 ---
 name: pigo-shortcuts
 description: >-
-  Mendeteksi dan mengeksekusi pintasan instruksi singkat PiGO v17.1 (pigo new-project, pigo init-lanes, pigo cascade, pigo spec, pigo sentinel, pigo run, pigo fix, pigo ui, pigo android, pigo test, pigo audit, pigo riset, pigo kajian, pigo preflight, pigo deploy, pigo sync, pigo pack).
-  Aktifkan skill ini ketika pengguna mengetik kata kunci singkat seperti "pigo", "pigo new-project", "pigo init-lanes", "pigo cascade", "pigo spec", "pigo sentinel", "pigo run", "pigo fix", "pigo ui", "pigo android", "pigo test", "pigo audit", "pigo riset", "pigo kajian", "pigo preflight", "pigo deploy", "pigo sync", "pigo pack", "lanjutkan", atau perintah semi-otonom lainnya.
+  Mendeteksi dan mengeksekusi pintasan instruksi singkat PiGO v17.1 (pigo new-project, pigo init-lanes, pigo cascade, pigo spec, pigo sentinel, pigo run, pigo step, pigo fix, pigo ui, pigo android, pigo test, pigo audit, pigo riset, pigo kajian, pigo preflight, pigo deploy, pigo sync, pigo pack).
+  Aktifkan skill ini ketika pengguna mengetik kata kunci singkat seperti "pigo", "pigo new-project", "pigo init-lanes", "pigo cascade", "pigo spec", "pigo sentinel", "pigo run", "pigo step", "pigo fix", "pigo ui", "pigo android", "pigo test", "pigo audit", "pigo riset", "pigo kajian", "pigo preflight", "pigo deploy", "pigo sync", "pigo pack", "lanjutkan", atau perintah semi-otonom lainnya.
 ---
 
 # PiGO Shortcuts & Multi-Lane Autopilot Engine (v17.1)
@@ -53,12 +53,17 @@ description: >-
   2. Terapkan penjaga anti-loop (`max_cascade_depth = 3`).
   3. Bila `-AutoSpawn` aktif & `ConversationService` terjangkau, buat chat autopilot baru `[PROJ] <LANE> · Sync r<N>`; bila tidak, cetak prompt siap-tempel. **`03-PROD` selalu wajib berhenti di Gate `OWNER GO`**.
 
-### 4. `pigo run [tugas]` atau `lanjut`
+### 4. `pigo run [tugas]` (Default Autopilot: **`/goal pigo run`**) atau `lanjut`
 * **Agen Pelaksana**: `Orchestrator (Planner: Carbon/Neon -> Executor: Helium)` + delegasi otomatis ke `self` (`workspace: "share"` bila paralel) & `browser` (`flash` / *Helium* bila menyentuh UI).
+* **Pengunci Engine Antigravity:** gunakan awalan **`/goal pigo run`** agar engine Antigravity tidak berhenti di tengah antrean task sampai seluruh `TASK-xxx` `[ ]` di lane aktif selesai (`LANE_COMPLETE`).
 * **Tindakan Otonom (*Continuous Lane Autopilot*)**:
   1. Baca `.agents/lane_state.json` (deteksi & sinkronkan delta upstream bila `spec_rev > dev_synced_spec_rev` atau `dev_rev > prod_synced_dev_rev`), `claude/STATUS.md` (termasuk `DO_NOT_RERUN` & `BLOCKED`), `DESIGN.md`, `docs/` relevan, serta `.agents/working.md` & `.agents/task.md`.
   2. Eksekusi beruntun **seluruh `TASK-xxx` `[ ]` di lane aktif** (*Smallest Complete Change*, UX Anti-Slop, keamanan Apache+Nginx+LiteSpeed+Docker, & UU PDP) dengan checkpoint `STATUS.md` & `task.md` tiap 2–3 task — **tanpa berhenti per task** kecuali *Hard Boundary*/error `>2×`/instruksi baru pengguna.
   3. Jalankan uji sintaks/unit CLI sesi ini (`0 gagal`), pisahkan bukti **LOKAL** vs **STAGING/LIVE**, lalu saat seluruh task lane tuntas, picu `pigo cascade [spec|dev]` (berhenti di `OWNER GO` untuk `03-PROD`).
+
+### 4B. `pigo step [TASK-xxx]` *(Opsi Mode Per-Task)*
+* **Agen Pelaksana**: `Orchestrator (Neon -> Helium)`.
+* **Tindakan Otonom**: kerjakan **tepat 1 task** (`TASK-xxx` yang disebut atau `[ ]` pertama di lane aktif), jalankan uji relevan (`0 gagal`), perbarui `claude/STATUS.md` & `.agents/task.md`, lalu **berhenti** agar pengguna dapat meninjau hasilnya sebelum lanjut.
 
 ### 5. `pigo ui [target/halaman]`
 * **Agen Pelaksana**: `Neon / Carbon` + `browser` (*Helium*) / `compose-preview`.

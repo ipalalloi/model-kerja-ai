@@ -51,11 +51,9 @@ Diadaptasi dari pola lapangan `GEOMARKET-003` & `PAL1-PORTAL-005`:
 3. **Pemisahan Bukti Lokal vs Live:** jangan mencampur hasil pengujian simulasi/mock lokal dengan hasil observasi server/VPS live.
 4. **Rilis Berbasis *Patch-Overlay* (`check → apply → verify → rollback`):** untuk pembaruan server staging/produksi aktif, utamakan paket patch inkremental ber-`SHA256SUMS`, dijalankan sebagai user non-root (`umask 077`), memblokir apply jika checksum target berbeda, dan menyimpan cadangan berkas lama untuk rollback instan.
 
-### 3B. Continuous Lane Autopilot (Zero Stop-Per-Task) *(BARU v17.1)*
-Saat `pigo run` atau `lanjut` dijalankan di dalam satu lane (misal `[SENTINEL] 02-DEV-FIX`):
-- Agen mengeksekusi **seluruh `TASK-xxx` berstatus `[ ]`** milik lane aktif secara beruntun hingga `LANE_COMPLETE` — **tanpa berhenti meminta konfirmasi per task**.
-- Simpan *checkpoint* (`claude/STATUS.md` & `.agents/task.md` + uji relevan) tiap **2–3 task**.
-- **Berhenti HANYA jika:** (a) seluruh task lane selesai, (b) menyentuh *Hard Boundary*/urgent/kritis (`OWNER GO`, `DROP`/`TRUNCATE`, ubah RBAC/signature/keuangan, PII keluar), (c) error berulang `>2×` dengan tanda tangan identik, atau (d) ada instruksi baru dari pengguna.
+### 3B. Continuous Lane Autopilot (Default: `/goal pigo run`) vs Opsi Per-Task (`pigo step`) *(v17.1)*
+- **Mode Default — Autopilot Borongan (`/goal pigo run`):** awalan `/goal` mengunci loop di level engine Antigravity sehingga agen mengeksekusi **seluruh `TASK-xxx` berstatus `[ ]`** milik lane aktif secara beruntun hingga `LANE_COMPLETE` (checkpoint `claude/STATUS.md` & `.agents/task.md` tiap **2–3 task**). Berhenti **HANYA** saat lane selesai, menyentuh *Hard Boundary*/urgent/kritis, error berulang `>2×` identik, atau ada instruksi baru pengguna.
+- **Mode Opsi — Per-Task (`pigo step [TASK-xxx]`):** mengerjakan **tepat 1 task**, memverifikasi, memperbarui `STATUS.md` & `task.md`, lalu berhenti untuk tinjauan pengguna. Pada `cascade_lane`, aktifkan dengan flag **`-StepMode`** (PS1) / **`--step`** (SH).
 
 ---
 

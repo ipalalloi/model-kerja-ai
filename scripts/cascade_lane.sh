@@ -12,6 +12,7 @@ PROJECT_TAG=""
 SUMMARY=""
 STATE_PATH=".agents/lane_state.json"
 DEFAULT_MODEL="flash"
+STEP_MODE=0
 AUTO_SPAWN=0
 DRY_RUN=0
 
@@ -42,6 +43,10 @@ while [ "$#" -gt 0 ]; do
             DEFAULT_MODEL="$2"
             shift 2
             ;;
+        --step)
+            STEP_MODE=1
+            shift
+            ;;
         --auto-spawn)
             AUTO_SPAWN=1
             shift
@@ -51,7 +56,7 @@ while [ "$#" -gt 0 ]; do
             shift
             ;;
         -h|--help)
-            echo "Usage: cascade_lane.sh --from spec|dev [--project TAG] [--summary TEKS] [--state PATH] [--model flash] [--auto-spawn] [--dry-run]"
+            echo "Usage: cascade_lane.sh --from spec|dev [--project TAG] [--summary TEKS] [--state PATH] [--model flash] [--step] [--auto-spawn] [--dry-run]"
             exit 0
             ;;
         *)
@@ -102,13 +107,21 @@ if [ "$FROM_LANE" = "spec" ]; then
     SPEC_REV="$NEXT_REV"
     TARGET_LANE="02-DEV-FIX"
     CHAT_TITLE="[${PROJECT_TAG}] 02-DEV-FIX · Sync r${NEXT_REV}"
-    PROMPT="pigo run | [AUTO-CASCADE r${NEXT_REV} dari 01-SPEC] Baca .agents/lane_state.json, claude/STATUS.md, .agents/task.md, dan docs/01-03. Ringkasan delta: ${SUMMARY}. Eksekusi beruntun seluruh TASK-xxx berstatus [ ] yang terdampak TANPA berhenti konfirmasi per task (checkpoint tiap 2-3 task). Berhenti hanya jika Hard Boundary/kritis, error >2x, atau instruksi baru pengguna. Setelah selesai, perbarui dev_synced_spec_rev=${NEXT_REV} dan jalankan: pigo cascade dev."
+    if [ "$STEP_MODE" -eq 1 ]; then
+        PROMPT="pigo step | [CASCADE PER-TASK r${NEXT_REV} dari 01-SPEC] Baca .agents/lane_state.json, claude/STATUS.md, .agents/task.md, dan docs/01-03. Ringkasan delta: ${SUMMARY}. Kerjakan TEPAT 1 TASK-xxx [ ] terdampak berikutnya, uji, perbarui status, lalu berhenti untuk review."
+    else
+        PROMPT="/goal pigo run | [AUTO-CASCADE r${NEXT_REV} dari 01-SPEC] Baca .agents/lane_state.json, claude/STATUS.md, .agents/task.md, dan docs/01-03. Ringkasan delta: ${SUMMARY}. Eksekusi beruntun seluruh TASK-xxx berstatus [ ] yang terdampak TANPA berhenti konfirmasi per task (checkpoint tiap 2-3 task). Berhenti hanya jika Hard Boundary/kritis, error >2x, atau instruksi baru pengguna. Setelah selesai, perbarui dev_synced_spec_rev=${NEXT_REV} dan jalankan: pigo cascade dev."
+    fi
 else
     NEXT_REV=$((DEV_REV + 1))
     DEV_REV="$NEXT_REV"
     TARGET_LANE="03-PROD"
     CHAT_TITLE="[${PROJECT_TAG}] 03-PROD · Sync r${NEXT_REV}"
-    PROMPT="pigo preflight | [AUTO-CASCADE r${NEXT_REV} dari 02-DEV-FIX] Baca .agents/lane_state.json, claude/STATUS.md, dan docs/04_UAT_LOG.md. Ringkasan delta: ${SUMMARY}. Jalankan pigo preflight, audit Zero-Blueprint Leakage, siapkan Patch-Overlay (check -> apply -> verify -> rollback, SHA256SUMS), catat ke docs/05_DEPLOY_LOG.md, dan perbarui prod_synced_dev_rev=${NEXT_REV}. WAJIB BERHENTI di Gate OWNER GO — DILARANG auto-deploy live."
+    if [ "$STEP_MODE" -eq 1 ]; then
+        PROMPT="pigo step | [CASCADE PER-TASK r${NEXT_REV} dari 02-DEV-FIX] Baca .agents/lane_state.json, claude/STATUS.md, dan docs/04_UAT_LOG.md. Ringkasan delta: ${SUMMARY}. Jalankan 1 langkah preflight/audit berikutnya lalu berhenti untuk review (wajib OWNER GO sebelum live)."
+    else
+        PROMPT="/goal pigo preflight | [AUTO-CASCADE r${NEXT_REV} dari 02-DEV-FIX] Baca .agents/lane_state.json, claude/STATUS.md, dan docs/04_UAT_LOG.md. Ringkasan delta: ${SUMMARY}. Jalankan pigo preflight, audit Zero-Blueprint Leakage, siapkan Patch-Overlay (check -> apply -> verify -> rollback, SHA256SUMS), catat ke docs/05_DEPLOY_LOG.md, dan perbarui prod_synced_dev_rev=${NEXT_REV}. WAJIB BERHENTI di Gate OWNER GO — DILARANG auto-deploy live."
+    fi
 fi
 
 DEPTH_EXCEEDED=0

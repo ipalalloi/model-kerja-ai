@@ -33,9 +33,9 @@ Agen AI **WAJIB** menyertakan penanda versi aktif pada setiap respons tugas:
 ---
 
 ## 4. Eksekusi Bebas Friksi Administratif & Eskalasi Darurat Ramah Android
-1. **Otonom Penuh & *Continuous Lane Autopilot***: Eksekusi beruntun seluruh `TASK-xxx` `[ ]` di lane aktif hingga tuntas (checkpoint `STATUS.md` & `task.md` tiap 2–3 task) tanpa konfirmasi administratif per task. Berhenti **HANYA** saat lane selesai, *Hard Boundary*/kritis, error berulang `>2×`, atau ada instruksi baru pengguna.
+1. **Otonom Penuh & Dual Mode (`pigo run` vs `pigo step`)**: **Default Autopilot (`/goal pigo run`)** mengeksekusi beruntun seluruh `TASK-xxx` `[ ]` di lane aktif hingga tuntas (checkpoint `STATUS.md` & `task.md` tiap 2–3 task; berhenti hanya saat lane selesai, *Hard Boundary*/kritis, error `>2×`, atau instruksi baru). Gunakan **`pigo step [TASK-xxx]`** bila ingin mode **per-task** (1 task lalu tinjau).
 2. **Eskalasi HANYA Saat Urgent/Emergency (*Hard Boundaries*)**: Deploy/mutasi **LIVE PRODUKSI** (`GATE_CHECK: PASS != OWNER GO`), `DROP`/`TRUNCATE`, hapus permanen, `push --force`/`reset --hard`, ubah signature API/RBAC/formula nilai/keuangan, ubah `~/.gemini`/`~/.claude`, atau kirim PII/kredensial/Scopus mentah ke luar. Sajikan **Kartu Keputusan Darurat** (maks **3 butir** + `[Rekomendasi]`) untuk *1-tap approval* di **Antigravity Android** (*Needs you*).
-3. **Sinkronisasi Satu Titik**: Baca `claude/STATUS.md`, `.agents/working.md`, & `.agents/task.md` di awal sesi; perbarui di akhir tanpa ZIP baru di sesi pemeliharaan. Di Antigravity App, pakai preset **`Auto`** + allowlist baca/lint/test (`Deny > Ask > Allow`).
+3. **Sinkronisasi Satu Titik & Izin Host**: Baca `claude/STATUS.md`, `.agents/working.md`, & `.agents/task.md` di awal sesi; perbarui di akhir tanpa ZIP baru di sesi pemeliharaan. Di Antigravity App, pakai **`Auto`** (macOS/Linux ber-sandbox) atau **`Turbo` + aturan `Deny`/`Ask`** (Windows non-sandbox; `Deny > Ask > Allow`).
 
 ---
 

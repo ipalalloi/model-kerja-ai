@@ -120,14 +120,14 @@ foreach ($name in $projectNames) {
                 Copy-Item $docFile.FullName -Destination $targetDoc
             }
         }
-        # Salin scripts/* hanya jika belum ada
+        # Perbarui 5 skrip standar PiGO (bukan skrip kustom milik proyek!) agar dukungan /goal & -StepMode selalu mutakhir
         $pScripts = Join-Path $p "scripts"
         if (-not (Test-Path $pScripts)) { New-Item -ItemType Directory -Path $pScripts -Force | Out-Null }
         foreach ($scName in @("init_sdlc_lanes.ps1", "init_project_repo.ps1", "init_project_repo.sh", "cascade_lane.ps1", "cascade_lane.sh")) {
             $srcSc = Join-Path $TemplateDir "scripts\$scName"
             $dstSc = Join-Path $pScripts $scName
-            if ((Test-Path $srcSc) -and (-not (Test-Path $dstSc))) {
-                Copy-Item $srcSc -Destination $dstSc
+            if (Test-Path $srcSc) {
+                Copy-Item $srcSc -Destination $dstSc -Force
             }
         }
         Write-Host "    [OK] Proyek tersinkronisasi: $p" -ForegroundColor Gray

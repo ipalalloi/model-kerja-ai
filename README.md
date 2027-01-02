@@ -129,7 +129,8 @@ flowchart LR
 | `pigo cascade [spec\|dev]` | Sinkron otomatis lintas lane via `.agents/lane_state.json` & `cascade_lane.{ps1,sh}` (`01-SPEC → 02-DEV-FIX → 03-PROD`; stop di `OWNER GO`) |
 | `pigo spec [topik]` | Susun `docs/01_RANCANGAN_ADR.md`, `02_PRD_SRS.md` (`REQ-xxx`), & `03_DIAGRAMS.md` (Mermaid) sebelum coding MVP |
 | `pigo sentinel [audit\|spec]` | Audit *Zero-Blueprint Leakage*, anti-bot/AI-crawler, & susun kontrak *Signed License Lease* / *Agent Pass Token* (`irfan.palalloi.web.id`). Starter proyek baru & auto-sync: [`docs/SENTINEL_PROJECT_STARTER.md`](docs/SENTINEL_PROJECT_STARTER.md) · [`sentinel-contract.json`](sentinel-contract.json) |
-| `pigo run [tugas]` | Eksekusi tuntas *Zero-Admin-Friction* (baca `claude/STATUS.md`, `DESIGN.md`, `docs/`; *Planner → Helium*) |
+| `pigo run [tugas]` | **Default Autopilot (`/goal pigo run`):** eksekusi beruntun seluruh `TASK-xxx` `[ ]` di lane aktif (checkpoint tiap 2–3 task; stop hanya di *Hard Boundary*/error `>2×`) |
+| `pigo step [TASK-xxx]` | **Opsi Per-Task:** kerjakan tepat **1 task**, verifikasi, update `STATUS.md` & `task.md`, lalu berhenti untuk tinjauan |
 | `pigo ui [halaman]` | Bangun/poles antarmuka berstandar `DESIGN.md` & 10 aturan deterministik *Anti-UI-Slop* + verifikasi visual |
 | `pigo android [tugas]` | Buat/uji aplikasi Android via `android-cli`, render `@Preview` Compose, & inspeksi layar Device Hub |
 | `pigo fix [isu]` | Diagnosis akar error, catat `TC-xxx` di `docs/04_UAT_LOG.md` (`BLOCKED` bila peran uji belum ada), & uji ulang |
@@ -159,7 +160,7 @@ flowchart LR
 
 | Rilis | Berkas Arsip | Hash SHA256 |
 |---|---|---|
-| **v17.1** | `model_kerja_v17.1_autopilot_cascade.zip` | `EEE39D468A8C552C5D842A5857EE5205177F53D400DD69D74A657666482C3DAD` |
+| **v17.1** | `model_kerja_v17.1_autopilot_cascade.zip` | `4F5DA79294F9DD0405EBB54459E8CD109CB465ADB170A700C639D447D15352A6` |
 | v17.0 | `model_kerja_v17.0_zero_friction_sentinel.zip` | `9195C610E3594E18703DDBAA091D39FA36F0257612AE73AE5EEA4EB9057632B6` |
 | v16.0 | `model_kerja_v16.0_multilane_sdlc.zip` | `446B12A6A60BD1A2A6880D159D7D41B15981CC4B9C3A3256922F61597D457F30` |
 | v15.0 | `model_kerja_v15.0_helium_android_designmd.zip` | `A73C8BC3E146830277B72EE4AD8F4058A1F1B421425BA3D5B249951C6EF7F0E3` |

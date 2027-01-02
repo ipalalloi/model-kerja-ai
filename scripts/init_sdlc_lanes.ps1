@@ -53,7 +53,8 @@ function Show-StarterCards {
     foreach ($lane in $lanes) {
         Write-Host ("  - {0}" -f $lane.Title) -ForegroundColor Cyan
         Write-Host ("    Single-Writer : {0}" -f $lane.Owner) -ForegroundColor Gray
-        Write-Host ("    Starter Prompt: pigo run | Lane {0} ({1}). Baca .agents/lane_state.json, claude/STATUS.md & .agents/task.md. Jalankan beruntun seluruh TASK-xxx [ ] tanpa berhenti per task (checkpoint tiap 2-3 task)." -f $lane.Key, $lane.Role) -ForegroundColor DarkGray
+        Write-Host ("    Autopilot (Default): /goal pigo run | Lane {0} ({1}). Baca .agents/lane_state.json, claude/STATUS.md & .agents/task.md. Jalankan beruntun seluruh TASK-xxx [ ] tanpa berhenti per task (checkpoint tiap 2-3 task)." -f $lane.Key, $lane.Role) -ForegroundColor DarkGray
+        Write-Host ("    Per-Task (Opsi)    : pigo step | Lane {0} ({1}). Kerjakan tepat 1 task berikutnya, verifikasi, lalu berhenti untuk review." -f $lane.Key, $lane.Role) -ForegroundColor DarkGray
     }
     Write-Host ""
 }

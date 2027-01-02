@@ -2,8 +2,8 @@
     "schema_version":  "1.0",
     "framework_version":  "v17.1",
     "effective_date":  "2027-01-02",
-    "release_sha256":  "EEE39D468A8C552C5D842A5857EE5205177F53D400DD69D74A657666482C3DAD",
-    "updated_at":  "2027-01-02T08:19:16Z",
+    "release_sha256":  "4F5DA79294F9DD0405EBB54459E8CD109CB465ADB170A700C639D447D15352A6",
+    "updated_at":  "2027-01-02T08:33:01Z",
     "repository":  "https://github.com/ipalalloi/model-kerja-ai",
     "installers":  {
                        "plugin_cmd":  "agy plugin install https://github.com/ipalalloi/model-kerja-ai",
