@@ -25,7 +25,7 @@ $globalRules  = Join-Path $globalRoot "rules"
 $globalSkills = Join-Path $globalRoot "skills"
 $zipFileName  = "model_kerja_${Version}_zero_friction_sentinel.zip"
 $zipPath      = Join-Path $ZipDir $zipFileName
-$updatedUtc   = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+$updatedUtc   = (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd'T'HH':'mm':'ss'Z'", [System.Globalization.CultureInfo]::InvariantCulture)
 
 # 1. Sinkronkan Skills & Template Internal
 Copy-Item (Join-Path $TemplateDir "AGENTS.md") -Destination (Join-Path $TemplateDir ".agents\AGENTS.md") -Force
